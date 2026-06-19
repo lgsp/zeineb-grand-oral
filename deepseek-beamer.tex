@@ -1,0 +1,98 @@
+\documentclass{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb}
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+
+\title{Art, Beauté \& Mathématiques}
+\subtitle{Nombre d'or, Fibonacci et limite}
+\author{Zeineb}
+\date{Grand Oral}
+
+\begin{document}
+
+\begin{frame}
+    \titlepage
+\end{frame}
+
+\begin{frame}{Problématique et plan}
+    \begin{block}{Problématique}
+        Comment les mathématiques permettent-elles de comprendre, imiter et industrialiser la beauté naturelle ?
+    \end{block}
+    \begin{enumerate}
+        \item \textbf{Nature inspire} : $\varphi$ (2nde) et Fibonacci (1ère)
+        \item \textbf{Industrialiser} : Limite (Terminale) et applications
+        \item \textbf{Conclusion} : Limites et richesses
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{I. Seconde — Le nombre d'or}
+    \begin{center}
+        $\dfrac{a+b}{a} = \dfrac{a}{b} = \varphi$
+    \end{center}
+    \[
+    \varphi^2 = \varphi + 1 \;\Longrightarrow\; \varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}618
+    \]
+    \begin{alertblock}{Attention programme}
+        Le discriminant $\Delta$ est vu en \textbf{Première}. En Seconde, on retient que $\varphi$ est irrationnel (car $\sqrt{5}$ l'est).
+    \end{alertblock}
+\end{frame}
+
+\begin{frame}{I. Première — Suite de Fibonacci}
+    \[
+    F_0=0,\; F_1=1,\; F_n = F_{n-1}+F_{n-2}
+    \]
+    \begin{center}
+        $0,1,1,2,3,5,8,13,21,\dots$
+    \end{center}
+    \begin{block}{Conjecture}
+        $\dfrac{F_{n+1}}{F_n} \to \varphi$ (observé à la calculatrice).
+    \end{block}
+    \textit{La formule de Binet est un approfondissement, sa preuve par récurrence est en Terminale.}
+\end{frame}
+
+\begin{frame}{II. Terminale — La démonstration par la limite}
+    Soit $u_n = \dfrac{F_{n+1}}{F_n}$. Alors $u_{n+1} = 1 + \dfrac{1}{u_n}$.
+    \vfill
+    Si $u_n \to \ell$ (convergence justifiée par monotonie/bornitude) :
+    \[
+    \ell = 1 + \frac{1}{\ell} \;\Rightarrow\; \ell^2 = \ell + 1 \;\Rightarrow\; \ell = \varphi
+    \]
+    \begin{center}
+        \checkmark La limite est bien le nombre d'or.
+    \end{center}
+\end{frame}
+
+\begin{frame}{II. Industrialiser l'harmonie}
+    \begin{columns}
+        \column{0.5\textwidth}
+        \textbf{Architecture}
+        \begin{itemize}
+            \item Parthénon
+            \item Le Corbusier (Modulor)
+        \end{itemize}
+        \column{0.5\textwidth}
+        \textbf{Peinture}
+        \begin{itemize}
+            \item La Joconde
+            \item La Dernière Cène
+        \end{itemize}
+    \end{columns}
+    \vfill
+    \textbf{Nature} : tournesols (angle d'or = 137,5°).
+\end{frame}
+
+\begin{frame}{III. Conclusion}
+    \begin{itemize}
+        \item Les maths offrent des \textbf{outils} pour capturer et reproduire la beauté.
+        \item La limite est le chaînon manquant entre la conjecture (1ère) et la preuve (Tle).
+        \item \textbf{La beauté est plurielle} : les maths l'éclairent, mais ne la réduisent pas.
+    \end{itemize}
+    \vfill
+    \begin{center}
+        \textit{« Le nombre d'or est une clé, pas la serrure. »}
+    \end{center}
+\end{frame}
+
+\end{document}

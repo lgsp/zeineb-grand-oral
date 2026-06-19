@@ -1,0 +1,68 @@
+\documentclass[a4paper,11pt]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{geometry}
+\geometry{margin=2cm}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\definecolor{or}{RGB}{232,200,138}
+\definecolor{bleu}{RGB}{26,42,58}
+
+\title{\textbf{Art, Beauté \& Mathématiques} \\ \large Grand Oral — Spécialité Maths}
+\author{Zeineb}
+\date{}
+
+\begin{document}
+
+\maketitle
+
+\section*{Problématique}
+\textit{Comment les mathématiques, en particulier le nombre d'or et la suite de Fibonacci, permettent-elles de comprendre, d'imiter et d'industrialiser la beauté présente dans la nature ?}
+
+\section*{Plan de l'exposé (10 min)}
+\begin{enumerate}
+    \item \textbf{I. La nature inspire l'homme} — Observation des proportions naturelles $\rightarrow$ nombre d'or (2nde) et suite de Fibonacci (1ère).
+    \item \textbf{II. Industrialiser la beauté} — Formalisation par la limite (Terminale) et applications artistiques.
+    \item \textbf{III. Conclusion et ouverture} — Limites de l'approche mathématique.
+\end{enumerate}
+
+\section*{Partie I : La nature inspire l'homme}
+
+\subsection*{Seconde — Le nombre d'or, proportion naturelle}
+Définition géométrique (partage en extrême et moyenne raison) :
+\[
+\frac{a+b}{a} = \frac{a}{b} = \varphi \quad \Longrightarrow \quad \varphi^2 = \varphi + 1
+\]
+La valeur positive est $\varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}618$ (la résolution complète par $\Delta$ est vue en 1ère). $\varphi$ est irrationnel (programme de 2nde).
+
+\subsection*{Première — La suite de Fibonacci}
+\[
+F_0 = 0,\; F_1 = 1,\; F_n = F_{n-1} + F_{n-2} \quad (n \ge 2)
+\]
+Termes : $0, 1, 1, 2, 3, 5, 8, 13, 21, \dots$
+On conjecture que $\dfrac{F_{n+1}}{F_n} \to \varphi$ (calculatrice).
+
+\section*{Partie II : Industrialiser la beauté}
+
+\subsection*{Terminale — La limite comme outil}
+On pose $u_n = \dfrac{F_{n+1}}{F_n}$. Alors $u_{n+1} = 1 + \dfrac{1}{u_n}$.
+On montre que $(u_n)$ converge (bornée, monotone à partir d'un rang). Si $\ell$ est la limite :
+\[
+\ell = 1 + \frac{1}{\ell} \;\Longrightarrow\; \ell^2 = \ell + 1 \;\Longrightarrow\; \ell = \varphi
+\]
+(On écarte $\psi < 0$).
+
+\subsection*{Applications}
+\begin{itemize}
+    \item Architecture : Parthénon, Modulor (Le Corbusier).
+    \item Peinture : La Joconde, Dali.
+    \item Nature : phyllotaxie des tournesols (angle d'or).
+\end{itemize}
+
+\section*{Partie III : Conclusion}
+Les mathématiques donnent un cadre rigoureux pour reproduire les proportions naturelles. Cependant, la beauté ne se réduit pas à une équation : elle est aussi émotion, culture et contexte.
+
+\end{document}

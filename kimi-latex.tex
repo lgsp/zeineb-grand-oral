@@ -1,0 +1,222 @@
+\documentclass[12pt,a4paper]{article}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{geometry}
+\usepackage{graphicx}
+\usepackage{xcolor}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usepackage{enumitem}
+\usepackage{fancyhdr}
+\usepackage{titlesec}
+\usepackage{hyperref}
+
+\geometry{margin=2.5cm}
+
+\definecolor{gold}{RGB}{201,169,110}
+\definecolor{darkblue}{RGB}{26,26,46}
+
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\textcolor{gold}{Grand Oral 2026}}
+\fancyhead[R]{\textcolor{gold}{Zeineb -- Specialite Mathematiques}}
+\fancyfoot[C]{\thepage}
+\renewcommand{\headrulewidth}{0.5pt}
+\renewcommand{\headrule}{\hbox to\headwidth{\color{gold}\leaders\hrule height \headrulewidth\hfill}}
+
+\titleformat{\section}{\Large\bfseries\color{darkblue}}{\thesection}{1em}{}[\titlerule]
+\titleformat{\subsection}{\large\bfseries\color{gold}}{\thesubsection}{1em}{}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+\newtheorem{theoreme}{Theoreme}[section]
+\newtheorem{proposition}{Proposition}[section]
+
+\title{\textbf{L'Art, la Beaute et les Mathematiques}\\[0.5em]
+\large Grand Oral -- Bac 2026}
+\author{Zeineb\\Specialite Mathematiques}
+\date{}
+
+\begin{document}
+
+\maketitle
+\thispagestyle{empty}
+
+\begin{center}
+\textit{``Les mathematiques sont l'alphabet avec lequel Dieu a ecrit l'univers.''}\\
+--- Galileo Galilei
+\end{center}
+
+\vspace{1cm}
+
+\section{Introduction et problematique}
+
+\textbf{Problematique :} Comment les mathematiques, a travers le nombre d'or et la suite de Fibonacci, structurent-elles notre perception de la beaute dans l'art et la nature ?
+
+Ce sujet permet d'articular les trois annees du cycle :
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Seconde} : decouverte des nombres irrationnels, avec $\varphi = \frac{1+\sqrt{5}}{2}$ comme exemple paradigmatique.
+    \item \textbf{Premiere} : etude des suites numeriques, definition et proprietes de la suite de Fibonacci.
+    \item \textbf{Terminale} : notion de limite, demonstration de la convergence du quotient $F_{n+1}/F_n$ vers $\varphi$.
+\end{itemize}
+
+\section{Le nombre d'or $\varphi$}
+
+\subsection{Definition}
+
+\begin{definition}
+Le \textbf{nombre d'or}, note $\varphi$ (phi), est l'unique nombre reel positif verifiant :
+\begin{equation}\label{eq:phi}
+\varphi^2 = \varphi + 1
+\end{equation}
+\end{definition}
+
+En resolvant l'equation du second degre $\varphi^2 - \varphi - 1 = 0$, on obtient :
+\begin{equation}
+\varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}6180339887\ldots
+\end{equation}
+
+\subsection{Proprietes remarquables}
+
+\begin{proposition}[Irrationalite de $\varphi$]
+Le nombre d'or $\varphi$ est irrationnel.
+\end{proposition}
+
+\begin{proof}
+Par l'absurde. Supposons $\varphi = \frac{p}{q}$ avec $p,q \in \mathbb{N}^*$ premiers entre eux.
+
+Alors $\left(\frac{p}{q}\right)^2 = \frac{p}{q} + 1$, soit $\frac{p^2}{q^2} = \frac{p+q}{q}$.
+
+On en deduit $p^2 = q(p+q)$, donc $q$ divise $p^2$. Comme $\gcd(p,q)=1$, on a $q=1$.
+
+Ainsi $\varphi = p \in \mathbb{N}$. Or $1 < \varphi < 2$ puisque $1^2 = 1 < 2$ et $2^2 = 4 > 3$, ce qui contredit $\varphi \in \mathbb{N}$.
+\end{proof}
+
+\textbf{Autres proprietes :}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Fraction continue} : $\varphi = [1; 1, 1, 1, \ldots] = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}}$
+    \item \textbf{Autosimilarite} : $\frac{1}{\varphi} = \varphi - 1 \approx 0{,}618$
+    \item \textbf{Section doree} : un segment $[AB]$ est divise ``en moyenne et extreme raison'' par un point $C$ si $\frac{AB}{AC} = \frac{AC}{CB} = \varphi$.
+\end{itemize}
+
+\section{La suite de Fibonacci}
+
+\subsection{Definition (programme de Premiere)}
+
+\begin{definition}
+La \textbf{suite de Fibonacci} $(F_n)_{n \in \mathbb{N}}$ est definie par recurrence par :
+\begin{equation}
+F_0 = 0, \quad F_1 = 1, \quad \text{et} \quad F_{n+2} = F_{n+1} + F_n \quad \text{pour tout } n \in \mathbb{N}
+\end{equation}
+\end{definition}
+
+\subsection{Premiers termes}
+
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+$F_n$ & 0 & 1 & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55 \\
+$\frac{F_{n+1}}{F_n}$ & -- & 1 & 2 & 1{,}5 & 1{,}667 & 1{,}6 & 1{,}625 & 1{,}615 & 1{,}619 & 1{,}618 & 1{,}618 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Origine historique}
+
+En 1202, Leonardo Fibonacci publie le \textit{Liber Abaci} ou il pose le celebre probleme des lapins : ``Un homme met un couple de lapins dans un lieu isole. Combien de couples obtient-on en un an si chaque couple engendre un nouveau couple chaque mois a partir du deuxieme mois ?''
+
+\subsection{Formule de Binet (approfondissement)}
+
+\begin{proposition}
+Pour tout $n \in \mathbb{N}$ :
+\begin{equation}
+F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}} \quad \text{ou} \quad \psi = \frac{1-\sqrt{5}}{2} = -\frac{1}{\varphi}
+\end{equation}
+\end{proposition}
+
+Cette formule, bien que hors programme, illustre le lien profond entre la suite de Fibonacci et le nombre d'or. Comme $|\psi| < 1$, on a $\psi^n \to 0$, donc $F_n \sim \frac{\varphi^n}{\sqrt{5}}$.
+
+\section{Convergence vers $\varphi$ (Terminale)}
+
+\subsection{Enonce du theoreme}
+
+\begin{theoreme}
+Soit $(u_n)_{n \geq 1}$ la suite definie par $u_n = \dfrac{F_{n+1}}{F_n}$. Alors $(u_n)$ converge et :
+\begin{equation}
+\lim_{n \to +\infty} u_n = \varphi
+\end{equation}
+\end{theoreme}
+
+\subsection{Demonstration}
+
+\textbf{Etape 1 : Relation de recurrence sur $(u_n)$}
+
+\begin{equation}
+u_{n+1} = \frac{F_{n+2}}{F_{n+1}} = \frac{F_{n+1} + F_n}{F_{n+1}} = 1 + \frac{F_n}{F_{n+1}} = 1 + \frac{1}{u_n}
+\end{equation}
+
+\textbf{Etape 2 : Etude de la fonction associee}
+
+Soit $f(x) = 1 + \frac{1}{x}$ definie sur $\mathbb{R}^{+*}$. Le point fixe verifie $f(x) = x$, soit $x^2 = x + 1$, donc $x = \varphi$.
+
+\textbf{Etape 3 : Majoration de l'erreur}
+
+On montre que :
+\begin{equation}
+|u_{n+1} - \varphi| = |f(u_n) - f(\varphi)| = \frac{|u_n - \varphi|}{u_n \varphi}
+\end{equation}
+
+Pour $n \geq 2$, on a $u_n \geq \frac{3}{2}$, donc $u_n \varphi > \frac{3}{2} \times 1{,}6 = 2{,}4 > 2$.
+
+Ainsi $|u_{n+1} - \varphi| < \dfrac{|u_n - \varphi|}{2}$.
+
+Par recurrence : $|u_n - \varphi| < \dfrac{|u_1 - \varphi|}{2^{n-1}} \xrightarrow[n \to \infty]{} 0$.
+
+\textbf{Conclusion :} $u_n \to \varphi$.
+
+\subsection{Vitesse de convergence}
+
+La convergence est geometrique de raison $\frac{1}{\varphi^2} \approx 0{,}382$. A chaque etape, l'erreur est multipliee par environ $0{,}382$.
+
+\section{L'Art, la Beaute et les Mathematiques}
+
+\subsection{Architecture et peinture}
+
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Le Parthenon} : le rapport hauteur/largeur de la facade est proche de $\varphi$. Cependant, les historiens debattent de l'intentionnalite de cette proportion.
+    \item \textbf{La Joconde} : Leonard de Vinci, mathematicien autant que peintre, a theorise les proportions harmoniques. Le rectangle encadrant le visage de Mona Lisa a des proportions proches du nombre d'or.
+\end{itemize}
+
+\subsection{Musique}
+
+Les intervalles harmoniques (octave $2:1$, quinte $3:2$) sont lies aux nombres de Fibonacci. Sur un clavier de piano : 8 touches blanches, 5 noires, 13 touches par octave.
+
+\subsection{Nature}
+
+Les spirales des tournesols, pommes de pin et coquillages suivent des angles de divergence proches de $\frac{360°}{\varphi^2} \approx 137{,}5°$ (angle d'or), optimisant l'exposition au soleil.
+
+\subsection{Debat epistemologique}
+
+\textbf{Le nombre d'or est-il vraiment dans la nature ?}
+\begin{itemize}[leftmargin=*]
+    \item \textbf{Arguments pour} : les phyllotaxies optimisent la lumiere, les coquillages suivent des spirales logarithmiques.
+    \item \textbf{Arguments contre} : $\varphi$ est irrationnel, donc impossible a realiser exactement ; beaucoup de ``decouvertes'' sont des ajustements a posteriori.
+\end{itemize}
+
+\section{Conclusion}
+
+Le nombre d'or et la suite de Fibonacci illustrent la puissance des mathematiques comme langage universel de la beaute. De la Seconde a la Terminale, ce parcours montre comment les concepts mathematiques structurent notre comprehension du monde.
+
+Cependant, la beaute reste un concept complexe : objective pour Platon (beaute ideale), subjective pour Kant (le gout). Le nombre d'or est-il une \textit{decouverte} (platonicien) ou une \textit{invention} (formaliste) ? Cette question depasse les mathematiques pour toucher a la philosophie.
+
+\vspace{1cm}
+
+\begin{center}
+\rule{0.5\textwidth}{0.5pt}
+\end{center}
+
+\end{document}

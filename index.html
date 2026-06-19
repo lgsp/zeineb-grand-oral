@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@4/tex-mml-chtml.js"></script>
+<title>Grand Oral de Maths — Zeineb</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{font-family:'Segoe UI',system-ui,-apple-system,sans-serif;background:#f0f2f5;color:#1a1a1a;line-height:1.7}
+header{background:linear-gradient(135deg,#1a237e,#4a148c);color:#fff;padding:2.5rem 2rem;text-align:center}
+header h1{font-size:2rem;font-weight:700}
+header p{font-size:1rem;opacity:0.85;margin-top:0.4rem}
+nav{display:flex;justify-content:center;gap:0;background:#fff;border-bottom:1px solid #e0e0e0;position:sticky;top:0;z-index:100;flex-wrap:wrap}
+nav button{padding:0.8rem 1.2rem;border:none;background:transparent;font-size:0.85rem;font-weight:600;color:#555;cursor:pointer;border-bottom:3px solid transparent;transition:all 0.2s}
+nav button:hover{color:#4a148c;background:#f5f5f5}
+nav button.active{color:#4a148c;border-bottom-color:#4a148c}
+main{max-width:960px;margin:2rem auto;padding:0 1.5rem}
+section{display:none}
+section.active{display:block}
+.card{background:#fff;border-radius:8px;padding:2rem;margin-bottom:1.5rem;box-shadow:0 1px 8px rgba(0,0,0,0.06)}
+.card h2{font-size:1.3rem;color:#4a148c;margin-bottom:1rem;padding-bottom:0.5rem;border-bottom:2px solid #e1bee7}
+.card h3{font-size:1.1rem;color:#6a1b9a;margin:1.2rem 0 0.6rem}
+.card ul{padding-left:1.5rem;margin:0.5rem 0}
+.card li{margin:0.3rem 0}
+.card .ex{border-left:4px solid #ff8f00;background:#fff8e1;padding:0.8rem 1rem;margin:0.8rem 0;border-radius:0 6px 6px 0}
+.card .ex strong{color:#e65100}
+.card .plan{border-left:4px solid #2e7d32;background:#e8f5e9;padding:0.8rem 1rem;margin:0.8rem 0;border-radius:0 6px 6px 0}
+.card .plan strong{color:#1b5e20}
+.card .info{border-left:4px solid #1565c0;background:#e3f2fd;padding:0.8rem 1rem;margin:0.8rem 0;border-radius:0 6px 6px 0}
+.card .info strong{color:#0d47a1}
+.zeineb-section{background:linear-gradient(135deg,#f3e5f5,#e1bee7);padding:2rem;border-radius:12px;margin-bottom:2rem}
+.zeineb-section h2{color:#4a148c;font-size:1.4rem;margin-bottom:1rem}
+.zeineb-section .sub{color:#6a1b9a;font-size:0.95rem;margin-bottom:1.5rem}
+.proposal-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+@media(max-width:700px){.proposal-grid{grid-template-columns:1fr}}
+.proposal-card{background:#fff;border-radius:10px;padding:1.5rem;box-shadow:0 2px 8px rgba(0,0,0,0.06);border-top:4px solid #4a148c}
+.proposal-card.deepseek{border-top-color:#b8860b}
+.proposal-card.claude{border-top-color:#2e7d32}
+.proposal-card h3{font-size:1.1rem;color:#333;margin-bottom:0.5rem}
+.proposal-card p{font-size:0.9rem;color:#666;margin-bottom:1rem}
+.btn{display:inline-block;padding:0.4rem 1rem;border-radius:6px;text-decoration:none;font-weight:600;font-size:0.82rem;margin:0.15rem;transition:opacity 0.2s}
+.btn:hover{opacity:0.8}
+.btn-html{background:#1a73e8;color:#fff}
+.btn-pdf{background:#d32f2f;color:#fff}
+.btn-beamer{background:#388e3c;color:#fff}
+ol{margin-left:1.5rem}
+ol li{margin:0.3rem 0}
+table{border-collapse:collapse;margin:0.8rem auto;width:100%}
+td,th{border:1px solid #ccc;padding:0.5rem;text-align:center}
+th{background:#f3e5f5;color:#4a148c}
+td{background:#fff}
+.source-list{display:flex;flex-direction:column;gap:0.5rem}
+.source-list a{color:#1565c0;text-decoration:none;font-weight:500}
+.source-list a:hover{text-decoration:underline}
+footer{text-align:center;padding:2rem;color:#888;font-size:0.85rem}
+</style>
+</head>
+<body>
+
+<header>
+  <h1>Grand Oral de Mathématiques</h1>
+  <p>Préparation pour Zeineb — Terminale</p>
+</header>
+
+<!-- ═══════════════ PROPOSITIONS DE PLANS ═══════════════ -->
+<div class="zeineb-section" style="max-width:960px;margin:2rem auto;padding:0 1.5rem">
+  <div style="background:linear-gradient(135deg,#f3e5f5,#e1bee7);padding:2rem;border-radius:12px">
+    <h2 style="color:#4a148c;font-size:1.4rem;margin-bottom:0.5rem">🎯 Propositions de plans pour le sujet de Zeineb</h2>
+    <p style="color:#6a1b9a;font-size:0.95rem;margin-bottom:1.5rem">
+      Sujet — <em>L'art, la beauté et les mathématiques : le nombre d'or, la suite de Fibonacci et les limites</em>
+    </p>
+    <div class="proposal-grid">
+      <div class="proposal-card deepseek">
+        <h3>✨ Version DeepSeek</h3>
+        <p>Fiche interactive complète : onglets Introduction, 3 parties du plan, Questions jury. Synthèse claire de la progression Seconde → Première → Terminale.</p>
+        <div>
+          <a class="btn btn-html" href="deepseek.html" target="_blank">📄 Fiche HTML</a>
+          <a class="btn btn-pdf" href="deepseek-latex.pdf" target="_blank">📄 Article PDF</a>
+          <a class="btn btn-beamer" href="deepseek-beamer.pdf" target="_blank">📄 Présentation PDF</a>
+          <a class="btn btn-pdf" href="deepseek-latex.tex" target="_blank" download style="background:#555">📜 LaTeX</a>
+          <a class="btn btn-beamer" href="deepseek-beamer.tex" target="_blank" download style="background:#555">📜 Beamer</a>
+        </div>
+      </div>
+      <div class="proposal-card claude">
+        <h3>🎨 Version Claude</h3>
+        <p>Fiche interactive élégante (style parchemin) avec 6 onglets : Exposé, Programme, Démonstrations, Visualisations, Questions jury, Minuteur d'entraînement intégré.</p>
+        <div>
+          <a class="btn btn-html" href="claude-code-index.html" target="_blank">📄 Fiche HTML</a>
+          <a class="btn btn-pdf" href="claude-latex.pdf" target="_blank">📄 Article PDF</a>
+          <a class="btn btn-beamer" href="claude-beamer.pdf" target="_blank">📄 Présentation PDF</a>
+          <a class="btn btn-pdf" href="claude-latex.tex" target="_blank" download style="background:#555">📜 LaTeX</a>
+          <a class="btn btn-beamer" href="claude-beamer.tex" target="_blank" download style="background:#555">📜 Beamer</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<nav>
+  <button class="active" data-tab="presentation">Présentation</button>
+  <button data-tab="deroulement">Déroulement</button>
+  <button data-tab="choisir">Choisir son sujet</button>
+  <button data-tab="sujets">Exemples de sujets</button>
+  <button data-tab="methodes">Méthodes</button>
+  <button data-tab="sources">Sources</button>
+</nav>
+
+<main>
+  <h2 style="color:#4a148c;margin-bottom:1rem;font-size:1.2rem">📋 Déroulement général du Grand Oral</h2>
+
+<section id="presentation" class="active">
+  <div class="card">
+    <h2>Qu'est-ce que le Grand Oral ?</h2>
+    <p>Le Grand Oral est une épreuve terminale du baccalauréat général et technologique, coefficient 10 (voie générale) ou 14 (voie technologique). Elle évalue la capacité du candidat à parler en public, à argumenter et à montrer la solidité de ses connaissances.</p>
+
+    <h3>Principes fondamentaux</h3>
+    <ul>
+      <li>Le candidat prépare <strong>deux questions</strong> pendant l'année, portant sur ses deux enseignements de spécialité.</li>
+      <li>Les questions peuvent porter sur une seule spécialité ou être transversales.</li>
+      <li>Le jury choisit <strong>une</strong> des deux questions le jour de l'épreuve.</li>
+      <li>Durée totale : <strong>40 minutes</strong> (20 min de préparation + 20 min d'oral).</li>
+      <li>Le candidat peut utiliser le tableau pour schémas et formules.</li>
+    </ul>
+
+    <h3>Les compétences évaluées</h3>
+    <ul>
+      <li>Clarté et conviction de l'expression orale</li>
+      <li>Solidité des connaissances</li>
+      <li>Capacité à argumenter et relier les savoirs</li>
+      <li>Esprit critique et précision du langage</li>
+      <li>Engagement dans la parole</li>
+    </ul>
+
+    <div class="info">
+      <strong>Nouveauté 2024 :</strong> le candidat peut désormais utiliser le tableau pendant son exposé.
+    </div>
+  </div>
+</section>
+
+<section id="deroulement">
+  <div class="card">
+    <h2>Déroulement de l'épreuve</h2>
+
+    <h3>Étape 1 : Préparation (20 minutes)</h3>
+    <p>Le jury vous indique la question retenue parmi vos deux questions. Vous disposez d'une feuille vierge pour préparer votre exposé.</p>
+    <div class="info">
+      <strong>Conseil :</strong> Préparez un support écrit avec la trame de votre exposé : accroche, plan en 3 parties, formules clés, transition vers votre projet d'orientation.
+    </div>
+
+    <h3>Étape 2 : Exposé (10 minutes)</h3>
+    <p>Vous présentez et développez votre question face au jury. Vous pouvez utiliser le tableau.</p>
+    <ul>
+      <li><strong>Accroche</strong> (30 sec) : phrase qui capte l'attention</li>
+      <li><strong>Développement</strong> (8 min) : démonstration, exemples, applications</li>
+      <li><strong>Conclusion et ouverture</strong> (1 min 30) : lien avec projet d'orientation</li>
+    </ul>
+    <div class="info">
+      <strong>Conseil :</strong> Ne dites pas tout ! Laissez des brèches volontaires pour inciter le jury à poser des questions.
+    </div>
+
+    <h3>Étape 3 : Échange avec le jury (10 minutes)</h3>
+    <p>Le jury vous interroge pour préciser votre pensée, vérifier vos connaissances et vous faire rebondir.</p>
+    <ul>
+      <li>Questions de clarification sur votre exposé</li>
+      <li>Questions d'approfondissement sur le programme</li>
+      <li>Lien avec votre projet d'études et/ou professionnel (dernière partie obligatoire)</li>
+    </ul>
+
+    <table>
+      <tr><th>Phase</th><th>Durée</th><th>Acteurs</th></tr>
+      <tr><td>Préparation</td><td>20 min</td><td>Candidat seul</td></tr>
+      <tr><td>Exposé</td><td>10 min</td><td>Candidat → Jury</td></tr>
+      <tr><td>Échange</td><td>10 min</td><td>Jury ↔ Candidat</td></tr>
+    </table>
+  </div>
+</section>
+
+<section id="choisir">
+  <div class="card">
+    <h2>Comment choisir un bon sujet de Grand Oral ?</h2>
+
+    <h3>Critères d'un bon sujet</h3>
+    <ul>
+      <li><strong>Faisabilité :</strong> le sujet doit tenir dans le programme de terminale</li>
+      <li><strong>Structuration :</strong> le sujet doit permettre un plan clair en 3 parties</li>
+      <li><strong>Intérêt mathématique :</strong> le sujet doit mobiliser des notions du programme</li>
+      <li><strong>Potentiel pédagogique :</strong> le sujet doit pouvoir être expliqué clairement</li>
+      <li><strong>Authenticité :</strong> le sujet doit refléter un intérêt personnel</li>
+    </ul>
+
+    <h3>Méthode en 5 étapes</h3>
+    <ol>
+      <li><strong>Explorer</strong> les notions du programme avec un regard personnel</li>
+      <li><strong>Extraire</strong> un questionnement transformable en problématique</li>
+      <li><strong>Vérifier</strong> la faisabilité : le sujet tient-il en 5 minutes ?</li>
+      <li><strong>Tester</strong> le sujet auprès d'un camarade ou professeur</li>
+      <li><strong>Ajuster</strong> l'angle pour renforcer l'impact du discours</li>
+    </ol>
+
+    <h3>Pièges à éviter</h3>
+    <ul>
+      <li>Sujet trop vaste (ex : « les mathématiques et la nature »)</li>
+      <li>Sujet trop technique nécessitant des notions hors-programme</li>
+      <li>Sujet trop descriptif sans démonstration mathématique</li>
+      <li>Sujet ne permettant pas de lien avec le projet d'orientation</li>
+    </ul>
+  </div>
+
+  <div class="card">
+    <h2>Exemples de directions thématiques</h2>
+
+    <h3>Applications scientifiques</h3>
+    <ul>
+      <li>Modélisation de croissance (suites, exponentielle)</li>
+      <li>Radioactivité et décroissance exponentielle</li>
+      <li>Optimisation de formes (dérivation)</li>
+      <li>Mécanique et vecteurs de l'espace</li>
+    </ul>
+
+    <h3>Enjeux technologiques</h3>
+    <ul>
+      <li>Cryptographie RSA (nombres premiers, arithmétique)</li>
+      <li>Compression d'images (suites, transformations)</li>
+      <li>Code correcteur (probabilités)</li>
+      <li>Géolocalisation (géométrie repérée)</li>
+    </ul>
+
+    <h3>Concepts théoriques</h3>
+    <ul>
+      <li>Le nombre d'or en mathématiques</li>
+      <li>L'infini mathématique (limites, suites)</li>
+      <li>Les paradoxes probabilistes</li>
+      <li>Démonstration par récurrence et récursivité</li>
+    </ul>
+  </div>
+</section>
+
+<section id="sujets">
+  <div class="card">
+    <h2>Exemples de sujets avec plans détaillés</h2>
+
+    <h3>Sujet 1 : Comment modéliser l'extinction d'une espèce ?</h3>
+    <p><strong>Notions :</strong> Suites numériques, limites, modélisation</p>
+    <div class="plan">
+      <strong>Plan proposé :</strong><br>
+      <strong>1. Accroche</strong> — Exemple d'une espèce menacée (tigre de Sibérie).<br>
+      <strong>2. Modélisation discrète</strong> — Suite définie par \(u_{n+1}=0.9u_n\), \(u_0=1000\). Calcul des termes, limite 0.<br>
+      <strong>3. Modélisation continue</strong> — Fonction exponentielle \(f(t)=1000e^{-0.1t}\). Comparaison des deux modèles.<br>
+      <strong>4. Limites du modèle</strong> — Facteurs externes non pris en compte (braconnage, reproduction).<br>
+      <strong>5. Ouverture</strong> — Lien avec métiers de la biologie, écologie, actuariat.
+    </div>
+
+    <h3>Sujet 2 : En quoi les nombres premiers sont-ils essentiels à la sécurité informatique ?</h3>
+    <p><strong>Notions :</strong> Arithmétique, nombres premiers, PGCD, théorème de Bézout</p>
+    <div class="plan">
+      <strong>Plan proposé :</strong><br>
+      <strong>1. Accroche</strong> — Chaque fois que vous achetez en ligne, les nombres premiers vous protègent.<br>
+      <strong>2. Principe du RSA</strong> — \(n=pq\), \(\varphi(n)=(p-1)(q-1)\), clé publique \(e\), clé privée \(d\).<br>
+      <strong>3. Exemple concret</strong> — \(p=3,q=11,n=33,e=7,d=3\). Chiffrement de \(m=2\).<br>
+      <strong>4. Sécurité</strong> — La factorisation de grands nombres est difficile (problème NP).<br>
+      <strong>5. Ouverture</strong> — Métiers de la cybersécurité, cryptographie quantique.
+    </div>
+
+    <h3>Sujet 3 : Comment optimiser la forme d'une boîte pour minimiser son coût de production ?</h3>
+    <p><strong>Notions :</strong> Dérivation, optimisation, fonctions</p>
+    <div class="plan">
+      <strong>Plan proposé :</strong><br>
+      <strong>1. Accroche</strong> — Une entreprise veut fabriquer des boîtes au moindre coût.<br>
+      <strong>2. Modélisation</strong> — Une boîte de volume \(V=1\mathrm{L}\) et de hauteur \(h\), base carrée de côté \(x\). Surface \(S(x)=2x^2+\frac{4}{x}\).<br>
+      <strong>3. Optimisation</strong> — Calcul de \(S'(x)\), recherche du minimum. \(S'(x)=0\) donne \(x=1\).<br>
+      <strong>4. Interprétation</strong> — La boîte optimale est un cube de 10 cm de côté.<br>
+      <strong>5. Ouverture</strong> — Optimisation dans l'industrie, génie civil, design.
+    </div>
+
+    <h3>Sujet 4 : Peut-on gagner aux jeux de hasard ?</h3>
+    <p><strong>Notions :</strong> Probabilités, espérance, loi binomiale</p>
+    <div class="plan">
+      <strong>Plan proposé :</strong><br>
+      <strong>1. Accroche</strong> — Pourquoi les casinos gagnent-ils toujours à long terme ?<br>
+      <strong>2. Espérance mathématique</strong> — Définition de \(E(X)=\sum p_ix_i\). Exemple du lancer de dé.<br>
+      <strong>3. Application au Loto</strong> — Calcul de l'espérance : \(E(X)\approx-0.80\)€ par euro misé.<br>
+      <strong>4. Loi des grands nombres</strong> — Plus on joue, plus la perte moyenne se rapproche de l'espérance.<br>
+      <strong>5. Ouverture</strong> — Métiers d'actuaire, d'analyste financier, gestion des risques.
+    </div>
+  </div>
+</section>
+
+<section id="methodes">
+  <div class="card">
+    <h2>Méthodes pour préparer les deux phases</h2>
+
+    <h3>Préparer l'exposé de 10 minutes</h3>
+    <ol>
+      <li><strong>Définir une accroche</strong> — Une phrase qui donne envie d'écouter</li>
+      <li><strong>Construire un plan en 3 parties</strong> — Problème, solution, limites/ouverture</li>
+      <li><strong>Préparer les formules clés</strong> — À écrire au tableau au bon moment</li>
+      <li><strong>Anticiper les questions</strong> — 6 à 8 questions potentielles avec réponses</li>
+      <li><strong>Préparer la conclusion</strong> — Lien avec le projet d'orientation</li>
+    </ol>
+
+    <h3>Préparer l'échange de 10 minutes</h3>
+    <ul>
+      <li>Faire des oraux blancs (professeurs, parents, camarades)</li>
+      <li>Préparer des réponses aux questions types :
+        <ul>
+          <li>« Pourquoi avez-vous choisi ce sujet ? »</li>
+          <li>« Quelles sont les limites de votre modèle ? »</li>
+          <li>« Pouvez-vous donner un autre exemple ? »</li>
+          <li>« En quoi ce sujet est-il lié à votre projet d'études ? »</li>
+        </ul>
+      </li>
+      <li>Ne pas réciter : le jury veut de l'authenticité</li>
+      <li>Si vous ne savez pas, dites-le honnêtement et proposez une piste</li>
+    </ul>
+
+    <h3>Conseils pratiques pour le jour J</h3>
+    <ul>
+      <li>Retenez le plan et les idées clés, pas un texte par cœur</li>
+      <li>Commencez par votre accroche : c'est votre première impression</li>
+      <li>Au tableau, écrivez seulement les formules clés</li>
+      <li>Parlez distinctement, regardez le jury</li>
+      <li>Gérez votre temps : entraînez-vous avec un chronomètre</li>
+    </ul>
+
+    <div class="ex">
+      <strong>Rappel :</strong> Le Grand Oral est coefficient 10 (voie générale) ou 14 (voie technologique). C'est l'épreuve la plus lourde du bac après les épreuves finales.
+    </div>
+  </div>
+</section>
+
+<section id="sources">
+  <div class="card">
+    <h2>Sources et ressources</h2>
+    <p>Voici les principales ressources utilisées pour ce guide :</p>
+    <div class="source-list">
+      <a href="https://progresser-en-maths.com/fiche-grand-oral-maths/" target="_blank">progresser-en-maths.com — Fiche de préparation Grand Oral Maths (PDF gratuit)</a>
+      <a href="https://www.databac.fr/pdf/sujets-grand-oral-spe-maths" target="_blank">databac.fr — Sujets Grand Oral spé Maths</a>
+      <a href="https://sujetgrandoral.com/blog/comment-choisir-un-bon-sujet-pour-le-grand-oral-de-maths" target="_blank">sujetgrandoral.com — Comment choisir un bon sujet pour le Grand Oral de maths</a>
+      <a href="http://lyceedadultes.fr/sitepedagogique/documents/math/mathTermSpe/14_grand_oral/14_grand_oral_maths.pdf" target="_blank">lyceedadultes.fr — Document Grand Oral Maths (PDF)</a>
+      <a href="https://www.ac-creteil.fr/baccalaureat-general-et-technologique-l-epreuve-du-grand-oral-122994" target="_blank">ac-creteil.fr — L'épreuve du Grand Oral (Académie de Créteil)</a>
+      <a href="https://specialite-maths.fr/grand-oral-organisation-et-deroulement/" target="_blank">specialite-maths.fr — Grand Oral : organisation et déroulement</a>
+      <a href="https://specialite-maths.fr/grand-oral/" target="_blank">specialite-maths.fr — Idées de questions en maths</a>
+      <a href="https://eduscol.education.fr/729/presentation-du-grand-oral" target="_blank">eduscol.education.fr — Présentation officielle du Grand Oral</a>
+      <a href="https://www.enseignementsup-recherche.gouv.fr/fr/le-grand-oral-86564" target="_blank">enseignementsup-recherche.gouv.fr — Le Grand Oral (site ministériel)</a>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<footer>Grand Oral Maths — Guide pour Zeineb | Programme officiel — <a href="https://eduscol.education.fr/729/presentation-du-grand-oral" target="_blank">eduscol</a></footer>
+
+<script>
+document.querySelectorAll('nav button').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('nav button').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('section').forEach(s => s.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(btn.dataset.tab).classList.add('active');
+  });
+});
+</script>
+</body>
+</html>

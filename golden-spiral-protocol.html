@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+<title>GeoGebra - Protocole de construction</title>
+<meta http-equiv="content-type" content="text/html; charset=utf-8"></head>
+<body>
+<table border="1">
+<tr>
+<th>Nom</th>
+<th>D&#233;finition</th>
+<th>Valeur</th>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#4D4DFF">Point O</span></td>
+<td>&nbsp;</td>
+<td><span style="color:#4D4DFF">O = (0, 0)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td>Vecteur i</td>
+<td>&nbsp;</td>
+<td>i = (1, 0)</td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td>Vecteur j</td>
+<td>&nbsp;</td>
+<td>j = (0, 1)</td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#4D4DFF">Point I</span></td>
+<td>&nbsp;</td>
+<td><span style="color:#4D4DFF">I = (1, 0)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Polygone poly1</span></td>
+<td><span style="color:#0000FF">Polygone(O, I, 4)</span></td>
+<td><span style="color:#0000FF">poly1 = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Segment f</span></td>
+<td><span style="color:#0000FF">Segment(O, I, poly1)</span></td>
+<td><span style="color:#0000FF">f = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Segment g</span></td>
+<td><span style="color:#0000FF">Segment(I, A, poly1)</span></td>
+<td><span style="color:#0000FF">g = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point A</span></td>
+<td><span style="color:#6E6D73">Polygone(O, I, 4)</span></td>
+<td><span style="color:#6E6D73">A = (1, 1)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point B</span></td>
+<td><span style="color:#6E6D73">Polygone(O, I, 4)</span></td>
+<td><span style="color:#6E6D73">B = (0, 1)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Segment h</span></td>
+<td><span style="color:#0000FF">Segment(A, B, poly1)</span></td>
+<td><span style="color:#0000FF">h = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Segment k</span></td>
+<td><span style="color:#0000FF">Segment(B, O, poly1)</span></td>
+<td><span style="color:#0000FF">k = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800">Arc c</span></td>
+<td><span style="color:#BE5800">ArcCercle(A, B, I)</span></td>
+<td><span style="color:#BE5800">c = 1.57</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#4D4DFF">Point C</span></td>
+<td>&nbsp;</td>
+<td><span style="color:#4D4DFF">C = (2, 0)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#4D4DFF">Point D</span></td>
+<td>&nbsp;</td>
+<td><span style="color:#4D4DFF">D = (2, 1)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Quadrilatère q1</span></td>
+<td><span style="color:#0000FF">Polygone(I, C, D, A)</span></td>
+<td><span style="color:#0000FF">q1 = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF"><html>Segment i<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#0000FF">Segment(I, C, q1)</span></td>
+<td><span style="color:#0000FF">i<sub><font size="-1">1</font></sub> = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF"><html>Segment c<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#0000FF">Segment(C, D, q1)</span></td>
+<td><span style="color:#0000FF">c<sub><font size="-1">1</font></sub> = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Segment d</span></td>
+<td><span style="color:#0000FF">Segment(D, A, q1)</span></td>
+<td><span style="color:#0000FF">d = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#0000FF">Segment a</span></td>
+<td><span style="color:#0000FF">Segment(A, I, q1)</span></td>
+<td><span style="color:#0000FF">a = 1</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800">Arc e</span></td>
+<td><span style="color:#BE5800">ArcCercle(A, I, D)</span></td>
+<td><span style="color:#BE5800">e = 1.57</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#CD00CD">Polygone poly2</span></td>
+<td><span style="color:#CD00CD">Polygone(B, D, 4)</span></td>
+<td><span style="color:#CD00CD">poly2 = 4</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#CD00CD">Segment l</span></td>
+<td><span style="color:#CD00CD">Segment(B, D, poly2)</span></td>
+<td><span style="color:#CD00CD">l = 2</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#CD00CD">Segment m</span></td>
+<td><span style="color:#CD00CD">Segment(D, E, poly2)</span></td>
+<td><span style="color:#CD00CD">m = 2</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point E</span></td>
+<td><span style="color:#6E6D73">Polygone(B, D, 4)</span></td>
+<td><span style="color:#6E6D73">E = (2, 3)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point F</span></td>
+<td><span style="color:#6E6D73">Polygone(B, D, 4)</span></td>
+<td><span style="color:#6E6D73">F = (0, 3)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#CD00CD">Segment n</span></td>
+<td><span style="color:#CD00CD">Segment(E, F, poly2)</span></td>
+<td><span style="color:#CD00CD">n = 2</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#CD00CD">Segment p</span></td>
+<td><span style="color:#CD00CD">Segment(F, B, poly2)</span></td>
+<td><span style="color:#CD00CD">p = 2</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800">Arc q</span></td>
+<td><span style="color:#BE5800">ArcCercle(B, D, F)</span></td>
+<td><span style="color:#BE5800">q = 3.14</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#428200">Polygone poly3</span></td>
+<td><span style="color:#428200">Polygone(O, F, 4)</span></td>
+<td><span style="color:#428200">poly3 = 9</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#428200">Segment r</span></td>
+<td><span style="color:#428200">Segment(O, F, poly3)</span></td>
+<td><span style="color:#428200">r = 3</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#428200">Segment s</span></td>
+<td><span style="color:#428200">Segment(F, G, poly3)</span></td>
+<td><span style="color:#428200">s = 3</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point G</span></td>
+<td><span style="color:#6E6D73">Polygone(O, F, 4)</span></td>
+<td><span style="color:#6E6D73">G = (-3, 3)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point H</span></td>
+<td><span style="color:#6E6D73">Polygone(O, F, 4)</span></td>
+<td><span style="color:#6E6D73">H = (-3, 0)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#428200">Segment t</span></td>
+<td><span style="color:#428200">Segment(G, H, poly3)</span></td>
+<td><span style="color:#428200">t = 3</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#428200">Segment b</span></td>
+<td><span style="color:#428200">Segment(H, O, poly3)</span></td>
+<td><span style="color:#428200">b = 3</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800"><html>Arc d<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#BE5800">ArcCercle(O, F, H)</span></td>
+<td><span style="color:#BE5800">d<sub><font size="-1">1</font></sub> = 4.71</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#7F00FF">Polygone poly4</span></td>
+<td><span style="color:#7F00FF">Polygone(C, H, 4)</span></td>
+<td><span style="color:#7F00FF">poly4 = 25</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#7F00FF"><html>Segment f<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#7F00FF">Segment(C, H, poly4)</span></td>
+<td><span style="color:#7F00FF">f<sub><font size="-1">1</font></sub> = 5</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#7F00FF"><html>Segment g<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#7F00FF">Segment(H, J, poly4)</span></td>
+<td><span style="color:#7F00FF">g<sub><font size="-1">1</font></sub> = 5</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point J</span></td>
+<td><span style="color:#6E6D73">Polygone(C, H, 4)</span></td>
+<td><span style="color:#6E6D73">J = (-3, -5)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point K</span></td>
+<td><span style="color:#6E6D73">Polygone(C, H, 4)</span></td>
+<td><span style="color:#6E6D73">K = (2, -5)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#7F00FF"><html>Segment h<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#7F00FF">Segment(J, K, poly4)</span></td>
+<td><span style="color:#7F00FF">h<sub><font size="-1">1</font></sub> = 5</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#7F00FF"><html>Segment j<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#7F00FF">Segment(K, C, poly4)</span></td>
+<td><span style="color:#7F00FF">j<sub><font size="-1">1</font></sub> = 5</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800"><html>Arc e<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#BE5800">ArcCercle(C, H, K)</span></td>
+<td><span style="color:#BE5800">e<sub><font size="-1">1</font></sub> = 7.85</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#167CAF">Polygone poly5</span></td>
+<td><span style="color:#167CAF">Polygone(E, K, 4)</span></td>
+<td><span style="color:#167CAF">poly5 = 64</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#167CAF"><html>Segment k<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#167CAF">Segment(E, K, poly5)</span></td>
+<td><span style="color:#167CAF">k<sub><font size="-1">1</font></sub> = 8</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#167CAF"><html>Segment l<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#167CAF">Segment(K, L, poly5)</span></td>
+<td><span style="color:#167CAF">l<sub><font size="-1">1</font></sub> = 8</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point L</span></td>
+<td><span style="color:#6E6D73">Polygone(E, K, 4)</span></td>
+<td><span style="color:#6E6D73">L = (10, -5)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point M</span></td>
+<td><span style="color:#6E6D73">Polygone(E, K, 4)</span></td>
+<td><span style="color:#6E6D73">M = (10, 3)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#167CAF"><html>Segment m<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#167CAF">Segment(L, M, poly5)</span></td>
+<td><span style="color:#167CAF">m<sub><font size="-1">1</font></sub> = 8</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#167CAF"><html>Segment n<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#167CAF">Segment(M, E, poly5)</span></td>
+<td><span style="color:#167CAF">n<sub><font size="-1">1</font></sub> = 8</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800"><html>Arc p<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#BE5800">ArcCercle(E, K, M)</span></td>
+<td><span style="color:#BE5800">p<sub><font size="-1">1</font></sub> = 12.57</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#EB0000">Polygone poly6</span></td>
+<td><span style="color:#EB0000">Polygone(G, M, 4)</span></td>
+<td><span style="color:#EB0000">poly6 = 169</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#EB0000"><html>Segment q<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#EB0000">Segment(G, M, poly6)</span></td>
+<td><span style="color:#EB0000">q<sub><font size="-1">1</font></sub> = 13</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#EB0000"><html>Segment r<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#EB0000">Segment(M, N, poly6)</span></td>
+<td><span style="color:#EB0000">r<sub><font size="-1">1</font></sub> = 13</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point N</span></td>
+<td><span style="color:#6E6D73">Polygone(G, M, 4)</span></td>
+<td><span style="color:#6E6D73">N = (10, 16)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#6E6D73">Point P</span></td>
+<td><span style="color:#6E6D73">Polygone(G, M, 4)</span></td>
+<td><span style="color:#6E6D73">P = (-3, 16)</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#EB0000"><html>Segment s<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#EB0000">Segment(N, P, poly6)</span></td>
+<td><span style="color:#EB0000">s<sub><font size="-1">1</font></sub> = 13</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#EB0000"><html>Segment t<sub><font size="-1">1</font></sub></html></span></td>
+<td><span style="color:#EB0000">Segment(P, G, poly6)</span></td>
+<td><span style="color:#EB0000">t<sub><font size="-1">1</font></sub> = 13</span></td>
+</tr>
+<tr style='vertical-align:baseline;'>
+<td><span style="color:#BE5800"><html>Arc c<sub><font size="-1">2</font></sub></html></span></td>
+<td><span style="color:#BE5800">ArcCercle(G, M, P)</span></td>
+<td><span style="color:#BE5800">c<sub><font size="-1">2</font></sub> = 20.42</span></td>
+</tr>
+</table>
+Created with <a href="https://www.geogebra.org/" target="_blank" >GeoGebra</a>
+<!-- Base64 string so that this file can be opened in GeoGebra with File -> Open -->
+<applet width='1' height='1' code='' style="display:none">
+<param name="ggbBase64" value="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">
+</applet>
+</body>
+</html>

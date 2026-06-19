@@ -1,0 +1,480 @@
+% ===================================================================
+% Grand Oral — Présentation Beamer
+% L'art, la beauté et les mathématiques — Nombre d'or & Fibonacci
+% Compiler avec : pdflatex grand_oral_beamer.tex (2 passes)
+% ===================================================================
+\documentclass[14pt,aspectratio=169]{beamer}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage{amsmath,amssymb}
+\usepackage{mathtools}
+\usepackage{booktabs}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\usepackage{array}
+
+% ── Couleurs ──────────────────────────────────────────────────────
+\definecolor{or}{RGB}{169,128,50}
+\definecolor{orpale}{RGB}{220,195,120}
+\definecolor{encre}{RGB}{26,22,16}
+\definecolor{vertfib}{RGB}{74,124,111}
+\definecolor{bleulim}{RGB}{61,90,128}
+\definecolor{parchemin}{RGB}{247,242,232}
+\definecolor{ligne}{RGB}{210,195,160}
+
+% ── Thème Beamer ──────────────────────────────────────────────────
+\usetheme{default}
+\usecolortheme{default}
+\setbeamercolor{background canvas}{bg=encre!95!black}
+\setbeamercolor{normal text}{fg=parchemin}
+\setbeamercolor{frametitle}{fg=or, bg=encre!95!black}
+\setbeamercolor{title}{fg=orpale}
+\setbeamercolor{subtitle}{fg=or}
+\setbeamercolor{author}{fg=parchemin!70}
+\setbeamercolor{date}{fg=parchemin!50}
+\setbeamercolor{structure}{fg=or}
+\setbeamercolor{block title}{fg=encre, bg=or}
+\setbeamercolor{block body}{fg=encre, bg=parchemin!85}
+\setbeamercolor{block title alerted}{fg=white, bg=red!70!black}
+\setbeamercolor{block body alerted}{fg=encre, bg=red!10}
+\setbeamercolor{block title example}{fg=white, bg=vertfib}
+\setbeamercolor{block body example}{fg=encre, bg=vertfib!15}
+\setbeamercolor{itemize item}{fg=or}
+\setbeamercolor{itemize subitem}{fg=orpale!70}
+\setbeamercolor{enumerate item}{fg=or}
+\setbeamercolor{footline}{fg=parchemin!40}
+
+\setbeamerfont{frametitle}{family=\rmfamily, series=\bfseries, size=\large}
+\setbeamerfont{title}{family=\rmfamily, series=\bfseries, size=\LARGE}
+\setbeamerfont{block title}{series=\bfseries, size=\normalsize}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{frametitle}[default][center]
+
+% Footline
+\setbeamertemplate{footline}{
+  \hbox{%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.2ex,dp=1ex,leftskip=1em]{footline}
+      \tiny\color{parchemin!40} Grand Oral --- L'art, la beauté et les mathématiques
+    \end{beamercolorbox}%
+    \begin{beamercolorbox}[wd=.5\paperwidth,ht=2.2ex,dp=1ex,rightskip=1em,right]{footline}
+      \tiny\color{parchemin!40}\insertframenumber{} / \inserttotalframenumber
+    \end{beamercolorbox}
+  }
+}
+
+% Frametitle avec ligne or
+\addtobeamertemplate{frametitle}{}{%
+  \begin{tikzpicture}[overlay,remember picture]
+    \draw[or,line width=0.6pt]
+      ([yshift=-2pt,xshift=0.5cm]current page.north west) --
+      ([yshift=-2pt,xshift=-0.5cm]current page.north east);
+  \end{tikzpicture}
+}
+
+% Macros
+\newcommand{\vp}{\varphi}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\N}{\mathbb{N}}
+
+% ──────────────────────────────────────────────────────────────────
+\begin{document}
+% ──────────────────────────────────────────────────────────────────
+
+% ── PAGE DE TITRE ────────────────────────────────────────────────
+\begin{frame}[plain]
+\begin{tikzpicture}[overlay,remember picture]
+  \node[opacity=0.06, font=\fontsize{18cm}{18cm}\selectfont,
+        text=or, anchor=center]
+        at (current page.center) {$\vp$};
+\end{tikzpicture}
+\vspace{1.5cm}
+\begin{center}
+  {\small\color{or}\textit{Grand Oral --- Terminale Spécialité Mathématiques}}\\[0.3cm]
+  {\color{ligne}\rule{0.7\linewidth}{0.4pt}}\\[0.5cm]
+  {\LARGE\bfseries\color{orpale} L'art, la beauté et les mathématiques}\\[0.4cm]
+  {\large\color{or} Le nombre d'or, la suite de Fibonacci et les limites}\\[1.2cm]
+  {\normalsize\color{parchemin!70} \textit{Zeineb} --- Terminale générale}\\[0.2cm]
+  {\small\color{parchemin!40} Baccalauréat général --- Épreuve orale terminale}
+\end{center}
+\end{frame}
+
+% ── SLIDE 1 — QUESTION & PLAN ────────────────────────────────────
+\begin{frame}{La question et le plan}
+
+\begin{center}
+\begin{tikzpicture}
+  \node[draw=or, line width=1pt, rounded corners=2pt,
+        fill=encre!80, text=orpale,
+        text width=0.8\linewidth, align=center,
+        inner sep=10pt, font=\large\itshape]
+        {« En quoi le nombre d'or est-il un pont\\
+         entre l'art, la beauté et les mathématiques ? »};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.5cm}
+\begin{columns}[T]
+\column{0.05\linewidth}
+\column{0.85\linewidth}
+\begin{enumerate}
+  \setlength{\itemsep}{6pt}
+  \item[\textcolor{or}{\textbf{I.}}] \textbf{Le nombre d'or} --- définition, irrationalité
+  \item[\textcolor{vertfib}{\textbf{II.}}] \textbf{La suite de Fibonacci} --- récurrence, quotients
+  \item[\textcolor{bleulim}{\textbf{III.}}] \textbf{La limite} --- démonstration au tableau
+  \item[\textcolor{or}{\textbf{IV.}}] \textbf{L'art et la nature} --- applications, ouverture
+\end{enumerate}
+\end{columns}
+
+\end{frame}
+
+% ── SLIDE 2 — ACCROCHE ───────────────────────────────────────────
+\begin{frame}{Une question universelle}
+
+\begin{columns}[T]
+\column{0.55\linewidth}
+\vspace{0.3cm}
+
+\textit{\og Pourquoi le Parthénon, une coquille de nautile et un tournesol semblent-ils tous obéir à la même loi secrète ?\fg}
+
+\vspace{0.8cm}
+\begin{itemize}
+  \setlength{\itemsep}{6pt}
+  \item[$\bullet$] Architectes grecs (447 av.~J.-C.)
+  \item[$\bullet$] Luca Pacioli, \textit{De Divina Proportione} (1509)
+  \item[$\bullet$] Le Corbusier, \textit{Modulor} (1948)
+  \item[$\bullet$] Phyllotaxie des plantes
+\end{itemize}
+
+\vspace{0.5cm}
+{\color{or}\large$\Rightarrow$} Cette loi est \textbf{mathématique}.
+
+\column{0.45\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.5]
+  % Rectangle d'or simple
+  \draw[or, line width=1.2pt] (0,0) rectangle (4.854,3);
+  \draw[or!50, line width=0.8pt, dashed] (3,0) -- (3,3);
+  \node[color=or, font=\small] at (1.5,1.5) {carré};
+  \node[color=parchemin!60, font=\tiny] at (3.9,1.5) {$\vp-1$};
+  \draw[or, line width=1.2pt] (0,0) arc (180+53.13:180:3 and 3);
+  \draw[or!60] (3,3) arc (90:180:3 and 3);
+  \node[color=orpale, font=\normalsize] at (2,-0.5) {Rectangle d'or};
+  \node[color=or, font=\small] at (2,-1.1) {$\dfrac{4{,}854}{3} \approx \vp$};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+
+\end{frame}
+
+% ── SLIDE 3 — DÉFINITION ─────────────────────────────────────────
+\begin{frame}{I. Le nombre d'or --- définition}
+
+\begin{block}{Origine géométrique}
+Partager $[AB]$ en $C$ tel que $\dfrac{AB}{AC} = \dfrac{AC}{CB}$.\\[4pt]
+Avec $AC = 1$ et $CB = x$ : $\quad x(1+x) = 1 \quad\Longrightarrow\quad x^2 + x - 1 = 0$.
+\end{block}
+
+\vspace{0.4cm}
+
+\begin{alertblock}{Définition}
+\[
+  \vp = \frac{1+\sqrt{5}}{2} \approx 1{,}6180339887\ldots
+\]
+\end{alertblock}
+
+\vspace{0.3cm}
+
+\begin{exampleblock}{Propriété fondamentale (à mémoriser !)}
+\[
+  \vp^2 = \vp + 1
+\]
+\end{exampleblock}
+
+\end{frame}
+
+% ── SLIDE 4 — IRRATIONALITÉ ──────────────────────────────────────
+\begin{frame}{I. Le nombre d'or --- irrationalité}
+
+\begin{block}{Théorème (programme de Seconde)}
+$\vp$ est un nombre irrationnel : $\vp \notin \Q$.
+\end{block}
+
+\vspace{0.4cm}
+
+\textbf{Preuve (esquisse)} :
+\begin{itemize}
+  \item $\sqrt{5}$ est irrationnel (preuve par l'absurde : si $\sqrt5 = p/q$, alors $p^2 = 5q^2$, donc $5\mid p$, puis $5\mid q$ --- contradiction avec $\pgcd(p,q)=1$).
+  \item La somme d'un rationnel ($1/2$) et d'un irrationnel est irrationnelle.
+  \item Donc $\vp = \frac{1+\sqrt5}{2} \notin \Q$. \hfill $\square$
+\end{itemize}
+
+\vspace{0.3cm}
+\begin{center}
+{\color{or}\itshape Remarque :} $\vp$ est "le plus irrationnel des irrationnels" (fraction continue de coefficients tous égaux à 1).
+\end{center}
+
+\end{frame}
+
+% ── SLIDE 5 — FIBONACCI ──────────────────────────────────────────
+\begin{frame}{II. La suite de Fibonacci}
+
+\begin{exampleblock}{Définition (programme de Première --- suite par récurrence)}
+\[
+  F_0 = 0,\quad F_1 = 1,\quad \forall n\geq 0,\; F_{n+2} = F_n + F_{n+1}
+\]
+\end{exampleblock}
+
+\vspace{0.2cm}
+\begin{center}
+\begin{tabular}{rccccccccccc}
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10\\
+\midrule
+$F_n$ & \textcolor{or}{0} & \textcolor{or}{1} & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55
+\end{tabular}
+\end{center}
+
+\vspace{0.5cm}
+
+\textbf{La suite des quotients :} on pose $r_n = \dfrac{F_{n+1}}{F_n}$ pour $n\geq 1$.
+
+\vspace{0.2cm}
+
+\begin{alertblock}{Relation de récurrence sur $(r_n)$}
+\[
+  r_{n+1} = \frac{F_{n+2}}{F_{n+1}} = \frac{F_{n+1}+F_n}{F_{n+1}} = 1 + \frac{1}{r_n}
+\]
+\end{alertblock}
+
+\end{frame}
+
+% ── SLIDE 6 — TABLE DE CONVERGENCE ──────────────────────────────
+\begin{frame}{II. Convergence numérique vers $\vp$}
+
+\begin{center}
+\small
+\begin{tabular}{rrl}
+\toprule
+$n$ & $r_n = F_{n+1}/F_n$ & Écart à $\vp$ \\
+\midrule
+1  & 1{,}000\,000\,000 & 0{,}618\,033 \\
+2  & 2{,}000\,000\,000 & 0{,}381\,966 \\
+3  & 1{,}500\,000\,000 & 0{,}118\,034 \\
+5  & 1{,}600\,000\,000 & 0{,}018\,034 \\
+8  & 1{,}619\,047\,619 & 0{,}001\,013 \\
+12 & 1{,}618\,055\,556 & 0{,}000\,021 \\
+15 & \textcolor{or}{1{,}618\,032\,787} & \textcolor{or}{0{,}000\,001}\\
+\midrule
+$\infty$ & \textcolor{orpale}{$\vp = 1{,}618\,033\,988\ldots$} & 0 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\begin{center}
+{\color{or}\large$\Longrightarrow$\quad}%
+La suite $(r_n)$ \textbf{oscille} autour de $\vp$ et \textbf{converge}.
+\end{center}
+
+\end{frame}
+
+% ── SLIDE 7 — DÉMONSTRATION ──────────────────────────────────────
+\begin{frame}{III. Démonstration de la limite \hfill\textcolor{or!60}{\small(au tableau)}}
+
+\begin{block}{Théorème central}
+$\displaystyle\lim_{n\to+\infty} \frac{F_{n+1}}{F_n} = \vp = \frac{1+\sqrt{5}}{2}$
+\end{block}
+
+\vspace{0.3cm}
+\textbf{Preuve :} On admet que $(r_n)$ converge. Notons $\ell = \displaystyle\lim_{n\to+\infty} r_n$.
+
+\vspace{0.2cm}
+\textbf{Étape 1.} Passage à la limite dans $r_{n+1} = 1 + \dfrac{1}{r_n}$ :
+\[
+  \ell = 1 + \frac{1}{\ell} \quad\Longrightarrow\quad \ell^2 = \ell + 1
+\]
+
+\textbf{Étape 2.} Résolution de $\ell^2 - \ell - 1 = 0$ :
+\[
+  \Delta = 5, \quad \ell = \frac{1 \pm \sqrt{5}}{2}
+\]
+
+\textbf{Étape 3.} Sélection : $r_n > 0$ pour tout $n$, donc $\ell \geq 0$, d'où :
+\[
+  \boxed{\ell = \frac{1+\sqrt{5}}{2} = \vp} \hspace{2cm} \square
+\]
+
+\end{frame}
+
+% ── SLIDE 8 — SPIRALE ────────────────────────────────────────────
+\begin{frame}{IV. La spirale de Fibonacci}
+
+\begin{columns}[T]
+\column{0.52\linewidth}
+\begin{center}
+\begin{tikzpicture}[scale=0.38]
+  \draw[fill=parchemin!20, draw=or, line width=0.8pt] (0,0) rectangle (1,1);
+  \draw[fill=parchemin!15, draw=or!60] (1,0) rectangle (2,1);
+  \draw[fill=parchemin!25, draw=vertfib] (0,1) rectangle (2,3);
+  \draw[fill=parchemin!18, draw=bleulim] (2,0) rectangle (5,3);
+  \draw[fill=parchemin!22, draw=or] (0,-5) rectangle (5,0);
+  \draw[fill=parchemin!15, draw=vertfib] (-8,-5) rectangle (0,3);
+  % Arcs
+  \draw[or, line width=1.5pt] (1,0) arc[start angle=270,end angle=360,radius=1];
+  \draw[or, line width=1.5pt] (2,1) arc[start angle=180,end angle=270,radius=1];
+  \draw[or, line width=1.5pt] (0,3) arc[start angle=90,end angle=180,radius=2];
+  \draw[or, line width=1.5pt] (5,0) arc[start angle=0,end angle=90,radius=3];
+  \draw[or, line width=1.5pt] (0,-5) arc[start angle=270,end angle=360,radius=5];
+  \draw[or, line width=1.5pt] (-8,3) arc[start angle=90,end angle=180,radius=8];
+  % Labels
+  \node[font=\tiny, color=parchemin!60] at (0.5,0.5) {1};
+  \node[font=\tiny, color=parchemin!60] at (1.5,0.5) {1};
+  \node[font=\small, color=parchemin!60] at (1,2) {2};
+  \node[font=\normalsize, color=parchemin!60] at (3.5,1.5) {3};
+  \node[font=\large, color=parchemin!60] at (2.5,-2.5) {5};
+  \node[font=\Large, color=parchemin!60] at (-4,1) {8};
+\end{tikzpicture}
+\end{center}
+
+\column{0.48\linewidth}
+\vspace{0.5cm}
+
+\textbf{Construction :}
+\begin{itemize}
+  \setlength{\itemsep}{5pt}
+  \item Des carrés de côté $F_1, F_2, F_3, \ldots$
+  \item Un arc de cercle dans chaque carré
+  \item La spirale converge vers la \textit{spirale logarithmique}
+\end{itemize}
+
+\vspace{0.5cm}
+
+\begin{block}{Lien}
+\[
+  \frac{\text{côté grand}}{\text{côté petit}} = \frac{F_{n+1}}{F_n} \xrightarrow[n\to\infty]{} \vp
+\]
+\end{block}
+
+\end{columns}
+
+\end{frame}
+
+% ── SLIDE 9 — ART & NATURE ───────────────────────────────────────
+\begin{frame}{IV. Le nombre d'or dans l'art et la nature}
+
+\begin{columns}[T]
+\column{0.5\linewidth}
+
+\textcolor{or}{\textbf{Architecture}}
+\begin{itemize}
+  \item Parthénon (447 av. J.-C.)
+  \item Modulor de Le Corbusier (1948)
+\end{itemize}
+
+\vspace{0.3cm}
+\textcolor{vertfib}{\textbf{Peinture \& design}}
+\begin{itemize}
+  \item Léonard de Vinci, \textit{De Divina Proportione} (1509)
+  \item Salvador Dalí, \textit{Sacrament de la Cène} (1955)
+\end{itemize}
+
+\vspace{0.3cm}
+\textcolor{bleulim}{\textbf{Musique}}
+\begin{itemize}
+  \item Bartók, structure en Fibonacci
+  \item Debussy, proportions temporelles
+\end{itemize}
+
+\column{0.5\linewidth}
+\textcolor{or}{\textbf{Nature (phyllotaxie)}}
+\begin{itemize}
+  \item Tournesols : 34 et 55 spirales
+  \item Pommes de pin : 8 et 13 spirales
+  \item Angle d'or : $\approx 137{,}5°$
+\end{itemize}
+
+\vspace{0.4cm}
+
+\begin{exampleblock}{Pourquoi ?}
+L'angle d'or maximise la densité de feuillage en minimisant les interférences — \textit{optimisation naturelle}.
+\end{exampleblock}
+
+\end{columns}
+
+\end{frame}
+
+% ── SLIDE 10 — CONCLUSION ────────────────────────────────────────
+\begin{frame}{Conclusion --- Synthèse des trois années}
+
+\begin{center}
+\begin{tikzpicture}[node distance=3.5cm, auto, scale=0.9]
+  \tikzset{
+    bloc/.style={rectangle, draw=or, fill=encre!80, text=parchemin,
+                text width=2.8cm, align=center, rounded corners=2pt,
+                minimum height=1.4cm, font=\small, line width=0.7pt},
+    arr/.style={->, >=latex, thick, color=or}
+  }
+  \node[bloc] (s) {\textbf{Seconde}\\$\sqrt5 \notin \Q$\\$\Rightarrow \vp \notin \Q$};
+  \node[bloc, right of=s] (p) {\textbf{Première}\\Suite $(F_n)$\\Récurrence};
+  \node[bloc, right of=p] (t) {\textbf{Terminale}\\$\lim r_n = \vp$\\Limite};
+  \draw[arr] (s) -- (p);
+  \draw[arr] (p) -- (t);
+  \node[below of=p, text=orpale, font=\large\bfseries]
+    {$\displaystyle\lim_{n\to+\infty}\frac{F_{n+1}}{F_n} = \frac{1+\sqrt5}{2} = \vp$};
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\begin{center}
+{\color{or}\itshape
+"Il n'y a pas de place permanente en mathématiques pour un travail laid."\\
+\small --- G.~H.~Hardy, \textit{A Mathematician's Apology} (1940)}
+\end{center}
+
+\end{frame}
+
+% ── SLIDE 11 — QUESTIONS JURY (confidentiel, pour l'entraînement)
+\begin{frame}[plain]{Anticiper les questions du jury}
+\begin{columns}[T]
+\column{0.5\linewidth}
+
+\textcolor{or}{\textbf{Prof de maths}}
+\begin{itemize}\small
+  \setlength{\itemsep}{4pt}
+  \item Définition rigoureuse de limite ?
+  \item Preuve de la convergence de $(r_n)$ ?
+  \item Deux racines --- comment choisir ?
+  \item Calculer $\vp^3$ en fonction de $\vp$ ?
+  \item Généralisation si $F_0 \neq 0$ ?
+\end{itemize}
+
+\column{0.5\linewidth}
+
+\textcolor{bleulim}{\textbf{Autre discipline}}
+\begin{itemize}\small
+  \setlength{\itemsep}{4pt}
+  \item $\vp$ dans l'art : réalité ou mythe ?
+  \item Qu'est-ce que la beauté mathématique ?
+  \item Pourquoi ce sujet vous intéresse-t-il ?
+  \item Lien avec votre projet d'orientation ?
+  \item Un exemple artistique concret ?
+\end{itemize}
+
+\end{columns}
+
+\vspace{0.6cm}
+\begin{alertblock}{Conseil clé}
+Si vous ne savez pas : raisonnez à voix haute. Le jury évalue votre \textit{démarche}, pas seulement votre mémoire.
+\end{alertblock}
+
+\end{frame}
+
+% ──────────────────────────────────────────────────────────────────
+\end{document}

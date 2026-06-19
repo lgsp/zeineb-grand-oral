@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Oral : Art, Beauté et Mathématiques</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script src="https://polyfill.io/v3/polyfill.min.js?features=es6"></script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; }
+        .tab-content { display: none; }
+        .tab-active { display: block; }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800">
+
+    <div class="max-w-6xl mx-auto p-4 sm:p-8">
+        <!-- Header -->
+        <header class="text-center mb-8">
+            <h1 class="text-4xl font-bold text-indigo-900">L'Art, la Beauté et les Mathématiques</h1>
+            <p class="text-lg text-slate-600 mt-2">Préparation au Grand Oral - Zeineb</p>
+        </header>
+
+        <!-- Navigation Tabs -->
+        <nav class="flex flex-wrap justify-center gap-2 mb-8">
+            <button onclick="showTab('format')" class="tab-btn px-4 py-2 bg-indigo-200 text-indigo-800 rounded-lg font-semibold hover:bg-indigo-300 transition">Format & Règles</button>
+            <button onclick="showTab('concept')" class="tab-btn px-4 py-2 bg-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-300 transition">Concepts & Programme</button>
+            <button onclick="showTab('spiral')" class="tab-btn px-4 py-2 bg-emerald-200 text-emerald-800 rounded-lg font-semibold hover:bg-emerald-300 transition">1. Spirale d'Or</button>
+            <button onclick="showTab('proof')" class="tab-btn px-4 py-2 bg-blue-200 text-blue-800 rounded-lg font-semibold hover:bg-blue-300 transition">2. Démonstration</button>
+            <button onclick="showTab('speech')" class="tab-btn px-4 py-2 bg-slate-200 text-slate-700 rounded-lg font-semibold hover:bg-slate-300 transition">Discours (5 min)</button>
+            <button onclick="showTab('questions')" class="tab-btn px-4 py-2 bg-rose-200 text-rose-800 rounded-lg font-semibold hover:bg-rose-300 transition">Questions & Orientation</button>
+        </nav>
+
+        <!-- Format Tab -->
+        <div id="format" class="tab-content tab-active bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-900">Le format officiel du Grand Oral</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-blue-500">
+                    <h3 class="font-bold text-lg mb-2">1. Présentation (5 min)</h3>
+                    <p class="text-sm text-slate-600">Zeineb présente son sujet de manière argumentée. Pas de lecture de notes. Le jury évalue la clarté, l'expression orale et la maîtrise du sujet.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-green-500">
+                    <h3 class="font-bold text-lg mb-2">2. Échange avec le jury (10 min)</h3>
+                    <p class="text-sm text-slate-600">Le jury (1 prof de maths, 1 prof d'une autre spé) pose des questions pour évaluer la profondeur de la compréhension et le lien avec le programme officiel.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-rose-500">
+                    <h3 class="font-bold text-lg mb-2">3. Projet d'orientation (5 min)</h3>
+                    <p class="text-sm text-slate-600">Discussion sur les choix d'orientation de Zeineb en lien avec le sujet (ex: architecture, design, enseignement, ingénierie).</p>
+                </div>
+            </div>
+            <div class="mt-6 text-center">
+                <button onclick="startTimer()" class="bg-indigo-600 text-white px-6 py-2 rounded-lg font-bold hover:bg-indigo-700">Démarrer Chrono (5 min)</button>
+                <div id="timer" class="text-4xl font-mono mt-4 text-rose-600">05:00</div>
+            </div>
+        </div>
+
+        <!-- Concept Tab -->
+        <div id="concept" class="tab-content bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-900">L'ancrage dans les programmes officiels</h2>
+            <div class="grid md:grid-cols-3 gap-6">
+                <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-yellow-500">
+                    <h3 class="font-bold text-lg mb-2">Classe de Seconde</h3>
+                    <p class="text-sm text-slate-600 mb-2">Thème : Nombres et calculs</p>
+                    <p>Découverte des <strong>nombres irrationnels</strong> ($\sqrt{2}$, $\pi$). Un nombre qui ne peut s'écrire sous forme de fraction. Le nombre d'or $\varphi = \frac{1+\sqrt{5}}{2}$ en est un.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-green-500">
+                    <h3 class="font-bold text-lg mb-2">Classe de Première</h3>
+                    <p class="text-sm text-slate-600 mb-2">Thème : Suites numériques</p>
+                    <p>Définition d'une suite par récurrence. La <strong>suite de Fibonacci</strong> : $u_{n+2} = u_{n+1} + u_n$. On étudie le comportement de ses termes et son lien avec la nature.</p>
+                </div>
+                <div class="bg-slate-50 p-4 rounded-lg border-l-4 border-indigo-500">
+                    <h3 class="font-bold text-lg mb-2">Classe de Terminale</h3>
+                    <p class="text-sm text-slate-600 mb-2">Thème : Limites de suites</p>
+                    <p>Calcul de la <strong>limite</strong> d'une suite. On démontre que $\lim_{n \to \infty} \frac{u_{n+1}}{u_n} = \varphi$. L'algèbre rejoint la géométrie et la nature.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Spiral Tab -->
+        <div id="spiral" class="tab-content bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-emerald-800">Construction : Carrés, Rectangles d'Or et Spirale</h2>
+            <div class="grid md:grid-cols-2 gap-8">
+                <div>
+                    <h3 class="font-bold text-lg mb-2">Principe géométrique</h3>
+                    <p class="mb-4">La construction de la spirale d'or se fait par itérations. À chaque étape, on ajoute un carré dont le côté correspond au terme suivant de la suite de Fibonacci. L'assemblage de ces carrés forme constamment des "rectangles d'or".</p>
+                    <div id="spiralExplanation" class="bg-emerald-50 p-4 rounded-lg border border-emerald-200 min-h-[120px]">
+                        <p class="text-sm">Cliquez sur "Étape suivante" pour lancer la construction géométrique.</p>
+                    </div>
+                    <div class="mt-4 flex gap-4">
+                        <button onclick="nextSpiralStep()" class="bg-emerald-600 text-white px-4 py-2 rounded-lg font-bold hover:bg-emerald-700">Étape suivante</button>
+                        <button onclick="resetSpiral()" class="bg-slate-200 text-slate-700 px-4 py-2 rounded-lg font-bold hover:bg-slate-300">Réinitialiser</button>
+                    </div>
+                </div>
+                <div class="flex justify-center items-center bg-slate-50 rounded-lg p-4">
+                    <canvas id="spiralCanvas" width="400" height="300" class="border border-slate-200 rounded bg-white"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Proof Tab -->
+        <div id="proof" class="tab-content bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-blue-800">Démonstration : Limite du quotient de Fibonacci</h2>
+            <p class="mb-4">Nous voulons démontrer (niveau Terminale) que la limite du quotient de deux termes consécutifs de la suite de Fibonacci tend vers le nombre d'or $\varphi$.</p>
+            
+            <div class="space-y-6">
+                <div class="p-4 border-l-4 border-blue-500 bg-blue-50 rounded-r-lg">
+                    <h4 class="font-bold mb-2">Étape 1 : Poser le quotient et la limite</h4>
+                    <p>Soit $q_n$ le quotient de deux termes consécutifs : $q_n = \frac{u_{n+1}}{u_n}$.</p>
+                    <p class="mt-2">On suppose que la suite $(q_n)$ converge vers une limite finie $L$ (la démonstration de l'existence de cette limite dépasse le programme du lycée, mais on peut observer numériquement qu'elle converge).</p>
+                    <p class="mt-2">On a donc : $\lim_{n \to \infty} q_n = L$ et $\lim_{n \to \infty} q_{n+1} = L$.</p>
+                </div>
+
+                <div class="p-4 border-l-4 border-blue-500 bg-blue-50 rounded-r-lg">
+                    <h4 class="font-bold mb-2">Étape 2 : Utiliser la relation de récurrence</h4>
+                    <p>Par définition de la suite de Fibonacci : $u_{n+2} = u_{n+1} + u_n$.</p>
+                    <p class="mt-2">Divisons chaque membre par $u_{n+1}$ pour faire apparaître $q_{n+1}$ :</p>
+                    <p class="text-center my-2">$\frac{u_{n+2}}{u_{n+1}} = \frac{u_{n+1}}{u_{n+1}} + \frac{u_n}{u_{n+1}}$</p>
+                    <p>Soit : $q_{n+1} = 1 + \frac{1}{q_n}$</p>
+                </div>
+
+                <div class="p-4 border-l-4 border-blue-500 bg-blue-50 rounded-r-lg">
+                    <h4 class="font-bold mb-2">Étape 3 : Passer à la limite</h4>
+                    <p>Lorsque $n \to \infty$, on remplace $q_{n+1}$ et $q_n$ par leur limite $L$ :</p>
+                    <p class="text-center my-2">$L = 1 + \frac{1}{L}$</p>
+                </div>
+
+                <div class="p-4 border-l-4 border-blue-500 bg-blue-50 rounded-r-lg">
+                    <h4 class="font-bold mb-2">Étape 4 : Résoudre l'équation</h4>
+                    <p>Multiplions par $L$ pour supprimer la fraction :</p>
+                    <p class="text-center my-2">$L^2 = L + 1 \implies L^2 - L - 1 = 0$</p>
+                    <p class="mt-2">C'est une équation du second degré. Le discriminant est $\Delta = (-1)^2 - 4(1)(-1) = 5$.</p>
+                    <p class="mt-2">Les solutions sont $L_1 = \frac{1 - \sqrt{5}}{2}$ et $L_2 = \frac{1 + \sqrt{5}}{2}$.</p>
+                </div>
+
+                <div class="p-4 border-l-4 border-emerald-500 bg-emerald-50 rounded-r-lg">
+                    <h4 class="font-bold mb-2">Conclusion</h4>
+                    <p>La suite $(u_n)$ est à termes positifs, donc sa limite $L$ ne peut pas être négative. On retient donc la solution positive :</p>
+                    <p class="text-center my-2 font-bold">$L = \frac{1 + \sqrt{5}}{2} = \varphi$</p>
+                    <p class="mt-2">La limite du quotient de deux termes consécutifs de la suite de Fibonacci est bien le nombre d'or.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Speech Tab -->
+        <div id="speech" class="tab-content bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-indigo-900">Plan du Discours (5 minutes)</h2>
+            <div class="bg-indigo-50 p-4 rounded-lg mb-4">
+                <p class="font-bold">Problématique : Comment les mathématiques nous permettent-elles de modéliser la beauté de la nature pour ensuite l'industrialiser ?</p>
+            </div>
+            <ol class="list-decimal list-inside space-y-4">
+                <li><strong>I. La beauté de la nature inspire les hommes (Découverte mathématique)</strong>
+                    <ul class="list-disc list-inside ml-6 mt-2 text-sm">
+                        <li>Observation : les pétales de fleurs, les coquillages suivent une logique de croissance.</li>
+                        <li>Programme de Première : Modélisation par la suite de Fibonacci ($u_{n+2} = u_{n+1} + u_n$).</li>
+                        <li>Programme de Seconde : L'homme cherche un idéal de proportion, le rectangle d'or. Découverte du nombre d'or $\varphi$, un nombre irrationnel.</li>
+                        <li>Programme de Terminale : Le lien magique. La limite du quotient de Fibonacci tend vers $\varphi$. La nature utilise l'irrationnel.</li>
+                    </ul>
+                </li>
+                <li><strong>II. Industrialiser la beauté (Application)</strong>
+                    <ul class="list-disc list-inside ml-6 mt-2 text-sm">
+                        <li>Si la nature fait du nombre d'or, l'homme peut s'en servir pour créer de façon industrielle.</li>
+                        <li>Exemple : Le Corbusier et le Modulor. Il crée une echelle de mesures basée sur Fibonacci et $\varphi$ pour standardiser l'architecture et produire du "beau" en série.</li>
+                    </ul>
+                </li>
+                <li><strong>III. Conclusion et ouverture</strong>
+                    <ul class="list-disc list-inside ml-6 mt-2 text-sm">
+                        <li>Bilan : Les maths font le pont entre l'observation de la nature et la production industrielle.</li>
+                        <li>Ouverture : Aujourd'hui, les algorithmes utilisent ces mêmes suites pour générer de l'art numérique ou modéliser des mondes virtuels dans les jeux vidéo.</li>
+                    </ul>
+                </li>
+            </ol>
+        </div>
+
+        <!-- Questions Tab -->
+        <div id="questions" class="tab-content bg-white p-6 rounded-xl shadow-md">
+            <h2 class="text-2xl font-bold mb-4 text-rose-800">Questions du Jury & Orientation</h2>
+            <div class="space-y-4">
+                <div class="p-4 border rounded-lg bg-rose-50">
+                    <p class="font-bold text-rose-800">Q1 (Maths) : Pouvez-vous démontrer que la limite du quotient tend vers $\varphi$ ?</p>
+                    <p class="mt-2 text-sm">Voir l'onglet "Démonstration". Si la limite existe et vaut $L$, on aboutit à $L = 1 + \frac{1}{L}$, soit $L^2 - L - 1 = 0$. La solution positive est $\varphi$.</p>
+                </div>
+                <div class="p-4 border rounded-lg bg-slate-50">
+                    <p class="font-bold text-slate-800">Q2 (Autre spé) : Le Modulor de Le Corbusier est-il réellement de l'art ou de l'ingénierie ?</p>
+                    <p class="mt-2 text-sm">C'est les deux. Le Corbusier voulait reconcilier l'esthétique classique (l'harmonie) et la production industrielle de masse. Le Modulor est un outil industriel (ingénierie) dont le but est de garantir le confort visuel et physique (art/architecture).</p>
+                </div>
+                <div class="p-4 border rounded-lg bg-rose-50">
+                    <p class="font-bold text-rose-800">Q3 (Maths) : Pourquoi $\varphi$ est-il irrationnel ?</p>
+                    <p class="mt-2 text-sm">S'il était rationnel ($p/q$), $p^2 = pq + q^2$. $p$ diviserait $q^2$, ce qui contredit l'hypothèse que $p$ et $q$ sont premiers entre eux (démonstration vue en seconde pour $\sqrt{2}$).</p>
+                </div>
+                <div class="p-4 border rounded-lg bg-indigo-50 border-indigo-200">
+                    <p class="font-bold text-indigo-800">Orientation : Comment ce sujet s'intègre-t-il dans votre projet d'orientation ?</p>
+                    <p class="mt-2 text-sm"><em>(Zeineb doit préparer sa réponse. Exemple :)</em> Ce sujet m'a confortée dans mon envie de faire une école d'architecture ou de design. Je souhaite allier créativité et rigueur scientifique. Comprendre que des concepts abstraits comme les limites servent à construire des bâtiments me montre l'importance des maths appliquées.</p>
+                </div>
+            </div>
+        </div>
+
+        <footer class="text-center mt-8 text-slate-400 text-sm">
+            Préparation Grand Oral - Spécialité Mathématiques
+        </footer>
+    </div>
+
+    <script>
+        // Gestion des onglets
+        function showTab(tabId) {
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('tab-active'));
+            document.getElementById(tabId).classList.add('tab-active');
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+
+        // Chronomètre 5 minutes
+        let timerInterval = null;
+        function startTimer() {
+            if (timerInterval) clearInterval(timerInterval);
+            let timeLeft = 300; // 5 minutes
+            const timerElement = document.getElementById('timer');
+            timerInterval = setInterval(() => {
+                const minutes = Math.floor(timeLeft / 60);
+                const seconds = timeLeft % 60;
+                timerElement.textContent = `${minutes.toString().padStart(2, '0')}:${seconds.toString().padStart(2, '0')}`;
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    alert("Temps écoulé ! Passage aux questions.");
+                }
+                timeLeft--;
+            }, 1000);
+        }
+
+        // ==========================================
+        // LOGIQUE DE CONSTRUCTION DE LA SPIRALE
+        // ==========================================
+        const canvas = document.getElementById('spiralCanvas');
+        const ctx = canvas.getContext('2d');
+        const explanation = document.getElementById('spiralExplanation');
+        
+        // Configuration de l'échelle et de l'offset
+        const scale = 22;
+        const offsetX = 80;
+        const offsetY = 230;
+
+        // Étapes de construction (carrés)
+        const steps = [
+            { square: { x: 0, y: 0, w: 1, h: 1 }, rect: { w: 1, h: 1 }, text: "Étape 1 : On trace un carré de côté 1. C'est aussi notre premier rectangle de proportion 1/1 = 1." },
+            { square: { x: 1, y: 0, w: 1, h: 1 }, rect: { w: 2, h: 1 }, text: "Étape 2 : On ajoute un carré de côté 1 à droite. On obtient un rectangle de 2 sur 1. (Rapport = 2)" },
+            { square: { x: 0, y: -2, w: 2, h: 2 }, rect: { w: 2, h: 3 }, text: "Étape 3 : On ajoute un carré de côté 2 en bas. On obtient un rectangle de 3 sur 2. (Rapport = 1.5)" },
+            { square: { x: -3, y: -2, w: 3, h: 3 }, rect: { w: 5, h: 3 }, text: "Étape 4 : On ajoute un carré de côté 3 à gauche. On obtient un rectangle de 5 sur 3. (Rapport = 1.666...)" },
+            { square: { x: -3, y: 1, w: 5, h: 5 }, rect: { w: 5, h: 8 }, text: "Étape 5 : On ajoute un carré de côté 5 en haut. On obtient un rectangle de 8 sur 5. (Rapport = 1.6)" },
+            { square: { x: 2, y: 1, w: 8, h: 8 }, rect: { w: 13, h: 8 }, text: "Étape 6 : On ajoute un carré de côté 8 à droite. Rectangle de 13 sur 8. (Rapport = 1.625). Les proportions tendent vers le nombre d'or !" }
+        ];
+
+        let currentStep = 0;
+
+        function drawStep() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+            ctx.fillStyle = '#f8fafc';
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+            // Dessiner les carrés et la spirale jusqu'à l'étape actuelle
+            for (let i = 0; i < currentStep; i++) {
+                const s = steps[i].square;
+                // Dessiner le carré
+                ctx.strokeStyle = '#10b981'; // emerald-500
+                ctx.lineWidth = 2;
+                ctx.strokeRect(offsetX + s.x * scale, offsetY - (s.y + s.h) * scale, s.w * scale, s.h * scale);
+            }
+
+            // Dessiner le rectangle d'or actuel (bounding box)
+            if (currentStep > 0) {
+                const r = steps[currentStep - 1].rect;
+                let rx, ry;
+                // Calcul de la position du rectangle global
+                if (currentStep === 1) { rx = 0; ry = 0; }
+                if (currentStep === 2) { rx = 0; ry = 0; }
+                if (currentStep === 3) { rx = 0; ry = -2; }
+                if (currentStep === 4) { rx = -3; ry = -2; }
+                if (currentStep === 5) { rx = -3; ry = 1; }
+                if (currentStep === 6) { rx = -3; ry = -2; } // Le rectangle final englobe tout de -3,2 à 10,6 -> width 13, height 8
+                
+                // Ajustement précis du rectangle global pour l'étape 6
+                if (currentStep === 6) {
+                    ctx.strokeStyle = '#4f46e5'; // indigo-600
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(offsetX + (-3) * scale, offsetY - (6) * scale, 13 * scale, 8 * scale);
+                } else {
+                    ctx.strokeStyle = '#4f46e5'; // indigo-600
+                    ctx.lineWidth = 3;
+                    ctx.strokeRect(offsetX + rx * scale, offsetY - (ry + r.h) * scale, r.w * scale, r.h * scale);
+                }
+            }
+
+            // Dessiner la spirale (arcs de cercle)
+            ctx.beginPath();
+            ctx.strokeStyle = '#e11d48'; // rose-600
+            ctx.lineWidth = 3;
+            
+            if (currentStep >= 1) {
+                // Arc 1
+                ctx.moveTo(offsetX + 1 * scale, offsetY - 0 * scale);
+                ctx.arc(offsetX + 1 * scale, offsetY - 0 * scale, 1 * scale, Math.PI, 1.5 * Math.PI);
+            }
+            if (currentStep >= 2) {
+                // Arc 2
+                ctx.arc(offsetX + 2 * scale, offsetY - 1 * scale, 1 * scale, 1.5 * Math.PI, 0);
+            }
+            if (currentStep >= 3) {
+                // Arc 3
+                ctx.arc(offsetX + 0 * scale, offsetY - 0 * scale, 2 * scale, 0, 0.5 * Math.PI);
+            }
+            if (currentStep >= 4) {
+                // Arc 4
+                ctx.arc(offsetX + 0 * scale, offsetY - 1 * scale, 3 * scale, 0.5 * Math.PI, Math.PI);
+            }
+            if (currentStep >= 5) {
+                // Arc 5
+                ctx.arc(offsetX + 2 * scale, offsetY - 1 * scale, 5 * scale, Math.PI, 1.5 * Math.PI);
+            }
+            if (currentStep >= 6) {
+                // Arc 6
+                ctx.arc(offsetX + 2 * scale, offsetY - (-2) * scale, 8 * scale, 1.5 * Math.PI, 0);
+            }
+            ctx.stroke();
+
+            // Mettre à jour le texte
+            if (currentStep === 0) {
+                explanation.innerHTML = '<p class="text-sm">Cliquez sur "Étape suivante" pour lancer la construction géométrique.</p>';
+            } else {
+                explanation.innerHTML = `<p class="text-sm font-medium text-slate-700">${steps[currentStep - 1].text}</p>`;
+            }
+        }
+
+        function nextSpiralStep() {
+            if (currentStep < steps.length) {
+                currentStep++;
+                drawStep();
+            }
+        }
+
+        function resetSpiral() {
+            currentStep = 0;
+            drawStep();
+        }
+
+        // Initialisation du canvas
+        drawStep();
+
+    </script>
+</body>
+</html>

@@ -1,0 +1,137 @@
+\documentclass[french,10pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes,positioning}
+\usetheme{Madrid}
+\title{Grand Oral de Mathématiques}
+\subtitle{Guide complet pour réussir l'épreuve}
+\date{}
+
+\begin{document}
+\frame{\titlepage}
+
+\begin{frame}{Qu'est-ce que le Grand Oral ?}
+  \begin{itemize}
+    \item Épreuve terminale du bac général et technologique
+    \item Coefficient 10 (général) ou 14 (technologique)
+    \item 2 questions préparées dans l'année
+    \item Le jury choisit UNE question
+    \item 40 min : 20 min préparation + 20 min oral
+  \end{itemize}
+  \vfill
+  \textbf{Compétences évaluées :} clarté, connaissances, argumentation, esprit critique, engagement.
+\end{frame}
+
+\begin{frame}{Déroulement de l'épreuve}
+  \begin{center}
+  \begin{tikzpicture}
+    \draw[thick] (0,0) -- (9,0);
+    \foreach \x/\t/\c in {0/0/blue!20,1.8/20/blue!40,4.5/30/green!20,6.3/40/red!20}{
+      \filldraw[fill=\c,draw=blue!60!black,thick] (\x,0) circle (0.25);
+    }
+    \node[above,font=\small] at (0,0.25) {Début};
+    \node[above,font=\small] at (1.8,0.25) {Préparation};
+    \node[above,font=\small] at (4.5,0.25) {Exposé};
+    \node[above,font=\small] at (6.3,0.25) {Échange};
+    \node[above,font=\small] at (9,0.25) {Fin};
+    \node[below,font=\small] at (0.9,0) {20 min};
+    \node[below,font=\small] at (4.0,0) {10 min};
+    \node[below,font=\small] at (6.8,0) {10 min};
+  \end{tikzpicture}
+  \end{center}
+  \begin{enumerate}
+    \item Préparation : feuille vierge, tramer l'exposé
+    \item Exposé (10 min) : accroche, développement, conclusion
+    \item Échange (10 min) : questions du jury, projet d'orientation
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Comment choisir un bon sujet ?}
+  \textbf{Critères :}
+  \begin{itemize}
+    \item Faisable dans le programme
+    \item Plan clair en 3 parties
+    \item Notions mathématiques solides
+    \item Intérêt personnel
+  \end{itemize}
+  \vfill
+  \textbf{Méthode en 5 étapes :}
+  \begin{enumerate}
+    \item Explorer les notions avec un regard personnel
+    \item Formuler une problématique
+    \item Vérifier la faisabilité
+    \item Tester le sujet
+    \item Ajuster l'angle
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Sujet 1 : Extinction d'une espèce}
+  \textbf{Notions :} Suites, limites, modélisation
+  \begin{enumerate}
+    \item Accroche : tigre de Sibérie
+    \item Modèle discret : $u_{n+1}=0,9u_n$, $u_0=1000$
+    \item Modèle continu : $f(t)=1000e^{-0,1t}$
+    \item Limites du modèle
+    \item Métiers : biologie, écologie
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Sujet 2 : Nombres premiers et sécurité}
+  \textbf{Notions :} Arithmétique, PGCD, Bézout
+  \begin{enumerate}
+    \item Achats en ligne protégés
+    \item RSA : $n=pq$, $\varphi(n)=(p-1)(q-1)$, $ed\equiv1\pmod{\varphi(n)}$
+    \item Exemple : $p=3$, $q=11$, $n=33$, $e=7$, $d=3$
+    \item Factorisation = problème difficile
+    \item Cybersécurité
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Sujet 3 : Optimisation d'une boîte}
+  \textbf{Notions :} Dérivation, optimisation
+  \begin{enumerate}
+    \item Volume fixe, coût minimal
+    \item $S(x)=2x^2+\frac{4}{x}$ (surface)
+    \item $S'(x)=4x-\frac{4}{x^2}$, minimum en $x=1$ (cube)
+    \item Applications industrielles
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Sujet 4 : Jeux de hasard}
+  \textbf{Notions :} Probabilités, espérance
+  \begin{enumerate}
+    \item Pourquoi les casinos gagnent
+    \item $E(X)=\sum p_ix_i$ : Loto, $E\approx-0,80$€
+    \item Loi des grands nombres
+    \item Actuariat, finance
+  \end{enumerate}
+\end{frame}
+
+\begin{frame}{Conseils pour réussir}
+  \begin{itemize}
+    \item Retenez le plan, pas un texte par cœur
+    \item Accroche percutante : première impression
+    \item Tableau : formules clés seulement
+    \item Parlez distinctement, regardez le jury
+    \item Chronométrez-vous à l'entraînement
+    \item Faites des oraux blancs
+    \item Si vous ne savez pas, proposez une piste
+    \item Lien avec le projet d'orientation obligatoire
+  \end{itemize}
+\end{frame}
+
+\begin{frame}{Sources}
+  \begin{enumerate}
+    \item \url{https://progresser-en-maths.com/fiche-grand-oral-maths/}
+    \item \url{https://www.databac.fr/pdf/sujets-grand-oral-spe-maths}
+    \item \url{https://sujetgrandoral.com/blog/comment-choisir-un-bon-sujet-pour-le-grand-oral-de-maths}
+    \item \url{http://lyceedadultes.fr/.../14_grand_oral_maths.pdf}
+    \item \url{https://www.ac-creteil.fr/.../l-epreuve-du-grand-oral-122994}
+    \item \url{https://specialite-maths.fr/grand-oral-organisation-et-deroulement/}
+    \item \url{https://eduscol.education.fr/729/presentation-du-grand-oral}
+  \end{enumerate}
+\end{frame}
+\end{document}

@@ -1,0 +1,194 @@
+\documentclass[french]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{babel}
+\usepackage{amsmath,amssymb}
+\usepackage{tikz}
+\usetikzlibrary{arrows.meta,shapes,positioning}
+\usepackage[a4paper,margin=2cm]{geometry}
+\usepackage{hyperref}
+
+\title{\textbf{Grand Oral de Mathématiques}\\Guide complet pour réussir l'épreuve}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{Qu'est-ce que le Grand Oral ?}
+
+Le Grand Oral est une épreuve terminale du baccalauréat général et technologique, coefficient 10 (voie générale) ou 14 (voie technologique). Elle évalue la capacité du candidat à parler en public, à argumenter et à montrer la solidité de ses connaissances.
+
+Principes fondamentaux :
+\begin{itemize}
+  \item Le candidat prépare \textbf{deux questions} pendant l'année, portant sur ses deux enseignements de spécialité.
+  \item Les questions peuvent porter sur une seule spécialité ou être transversales.
+  \item Le jury choisit \textbf{une} des deux questions le jour de l'épreuve.
+  \item Durée totale : \textbf{40 minutes} (20 min de préparation + 20 min d'oral).
+  \item Le candidat peut utiliser le tableau pour schémas et formules.
+\end{itemize}
+
+Compétences évaluées :
+\begin{itemize}
+  \item Clarté et conviction de l'expression orale
+  \item Solidité des connaissances
+  \item Capacité à argumenter et relier les savoirs
+  \item Esprit critique et précision du langage
+  \item Engagement dans la parole
+\end{itemize}
+
+\section{Déroulement de l'épreuve}
+
+\subsection{Préparation (20 minutes)}
+Le jury indique la question retenue. Vous disposez d'une feuille vierge. Préparez la trame de l'exposé : accroche, plan en 3 parties, formules clés, transition vers le projet d'orientation.
+
+\subsection{Exposé (10 minutes)}
+\begin{itemize}
+  \item Accroche (30 secondes)
+  \item Développement (8 minutes) : démonstration, exemples, applications
+  \item Conclusion et ouverture (1 min 30) : lien avec projet d'orientation
+\end{itemize}
+
+\subsection{Échange avec le jury (10 minutes)}
+Le jury interroge pour préciser votre pensée et vérifier vos connaissances. La dernière partie porte obligatoirement sur le lien entre la question et votre projet d'études/professionnel.
+
+\begin{center}
+\begin{tikzpicture}
+  \draw[thick] (0,0) -- (10,0);
+  \foreach \x/\t/\c in {0/0/blue!20,2/20/blue!40,5/30/green!20,7/40/red!20}{
+    \filldraw[fill=\c,draw=blue!60!black,thick] (\x,0) circle (0.3);
+  }
+  \node[above] at (0,0.3) {Début};
+  \node[above] at (2,0.3) {Préparation};
+  \node[above] at (5,0.3) {Exposé};
+  \node[above] at (7.5,0.3) {Échange};
+  \node[above] at (10,0.3) {Fin};
+  \node[below] at (1,0) {20 min};
+  \node[below] at (4.5,0) {10 min};
+  \node[below] at (7.5,0) {10 min};
+\end{tikzpicture}
+\captionof{figure}{Timeline de l'épreuve}
+\end{center}
+
+\section{Comment choisir un bon sujet ?}
+
+\subsection{Critères d'un bon sujet}
+\begin{itemize}
+  \item \textbf{Faisabilité :} le sujet tient dans le programme de terminale
+  \item \textbf{Structuration :} le sujet permet un plan clair en 3 parties
+  \item \textbf{Intérêt mathématique :} le sujet mobilise des notions du programme
+  \item \textbf{Potentiel pédagogique :} le sujet s'explique clairement
+  \item \textbf{Authenticité :} le sujet reflète un intérêt personnel
+\end{itemize}
+
+\subsection{Méthode en 5 étapes}
+\begin{enumerate}
+  \item Explorer les notions du programme avec un regard personnel
+  \item Extraire un questionnement transformable en problématique
+  \item Vérifier la faisabilité : le sujet tient-il en 5 minutes ?
+  \item Tester le sujet auprès d'un camarade ou professeur
+  \item Ajuster l'angle pour renforcer l'impact du discours
+\end{enumerate}
+
+\subsection{Pièges à éviter}
+\begin{itemize}
+  \item Sujet trop vaste (ex : « les maths et la nature »)
+  \item Sujet trop technique (notions hors-programme)
+  \item Sujet trop descriptif sans démonstration mathématique
+  \item Sujet ne permettant pas de lien avec le projet d'orientation
+\end{itemize}
+
+\section{Exemples de sujets avec plans détaillés}
+
+\subsection{Sujet 1 : Comment modéliser l'extinction d'une espèce ?}
+\textbf{Notions :} Suites numériques, limites, modélisation.
+
+\textbf{Plan :}
+\begin{enumerate}
+  \item Accroche : tigre de Sibérie menacé
+  \item Modélisation discrète : $u_{n+1}=0,9u_n$, $u_0=1000$, limite 0
+  \item Modélisation continue : $f(t)=1000e^{-0,1t}$
+  \item Limites du modèle (facteurs externes)
+  \item Ouverture : métiers de la biologie, écologie
+\end{enumerate}
+
+\subsection{Sujet 2 : En quoi les nombres premiers sont-ils essentiels à la sécurité informatique ?}
+\textbf{Notions :} Arithmétique, nombres premiers, PGCD, Bézout.
+
+\textbf{Plan :}
+\begin{enumerate}
+  \item Accroche : les achats en ligne protégés par les nombres premiers
+  \item Principe RSA : $n=pq$, $\varphi(n)=(p-1)(q-1)$, $ed\equiv1\pmod{\varphi(n)}$
+  \item Exemple : $p=3$, $q=11$, $n=33$, $e=7$, $d=3$
+  \item Sécurité = difficulté de factorisation
+  \item Cybersécurité, cryptographie quantique
+\end{enumerate}
+
+\subsection{Sujet 3 : Comment optimiser la forme d'une boîte pour minimiser son coût ?}
+\textbf{Notions :} Dérivation, optimisation, fonctions.
+
+\textbf{Plan :}
+\begin{enumerate}
+  \item Problème : volume fixe, coût minimal
+  \item Fonction $S(x)=2x^2+\frac{4}{x}$ (surface en fonction du côté $x$)
+  \item $S'(x)=4x-\frac{4}{x^2}$, minimum en $x=1$ (cube)
+  \item Applications industrielles
+\end{enumerate}
+
+\subsection{Sujet 4 : Peut-on gagner aux jeux de hasard ?}
+\textbf{Notions :} Probabilités, espérance, loi des grands nombres.
+
+\textbf{Plan :}
+\begin{enumerate}
+  \item Pourquoi les casinos gagnent toujours
+  \item Espérance $E(X)=\sum p_ix_i$ : lancer de dé, Loto
+  \item Loi des grands nombres : la perte converge vers l'espérance
+  \item Métiers : actuariat, finance, gestion des risques
+\end{enumerate}
+
+\section{Méthodes pour préparer l'oral}
+
+\subsection{Pour l'exposé (10 min)}
+\begin{enumerate}
+  \item Accroche percutante (30 sec)
+  \item Plan en 3 parties : problème, solution, limites
+  \item Formules clés préparées pour le tableau
+  \item 6 à 8 questions anticipées avec réponses
+  \item Conclusion liée au projet d'orientation
+\end{enumerate}
+
+\subsection{Pour l'échange (10 min)}
+\begin{itemize}
+  \item Faire des oraux blancs
+  \item Préparer les questions types :
+  \begin{itemize}
+    \item « Pourquoi ce sujet ? »
+    \item « Quelles sont les limites ? »
+    \item « Un autre exemple ? »
+    \item « Lien avec votre projet ? »
+  \end{itemize}
+  \item Ne pas réciter : le jury attend de l'authenticité
+  \item Si vous ne savez pas, proposez une piste
+\end{itemize}
+
+\subsection{Conseils pratiques}
+\begin{itemize}
+  \item Retenez le plan, pas un texte par cœur
+  \item Commencez par l'accroche
+  \item Tableau : formules seulement
+  \item Parlez distinctement, regardez le jury
+  \item Chronométrez-vous à l'entraînement
+\end{itemize}
+
+\section{Sources}
+\begin{enumerate}
+  \item \url{https://progresser-en-maths.com/fiche-grand-oral-maths/}
+  \item \url{https://www.databac.fr/pdf/sujets-grand-oral-spe-maths}
+  \item \url{https://sujetgrandoral.com/blog/comment-choisir-un-bon-sujet-pour-le-grand-oral-de-maths}
+  \item \url{http://lyceedadultes.fr/sitepedagogique/documents/math/mathTermSpe/14_grand_oral/14_grand_oral_maths.pdf}
+  \item \url{https://www.ac-creteil.fr/baccalaureat-general-et-technologique-l-epreuve-du-grand-oral-122994}
+  \item \url{https://specialite-maths.fr/grand-oral-organisation-et-deroulement/}
+  \item \url{https://specialite-maths.fr/grand-oral/}
+  \item \url{https://eduscol.education.fr/729/presentation-du-grand-oral}
+\end{enumerate}
+
+\end{document}

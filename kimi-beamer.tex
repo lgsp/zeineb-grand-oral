@@ -1,0 +1,342 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage[french]{babel}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{booktabs}
+\usetikzlibrary{calc,patterns,decorations.pathmorphing}
+
+\usetheme{Madrid}
+\usecolortheme{default}
+
+\definecolor{gold}{RGB}{201,169,110}
+\definecolor{darkblue}{RGB}{26,26,46}
+\definecolor{lightbg}{RGB}{245,240,232}
+
+\setbeamercolor{palette primary}{bg=darkblue,fg=gold}
+\setbeamercolor{palette secondary}{bg=darkblue,fg=gold}
+\setbeamercolor{palette tertiary}{bg=darkblue,fg=gold}
+\setbeamercolor{structure}{fg=gold}
+\setbeamercolor{title}{fg=darkblue}
+\setbeamercolor{frametitle}{fg=darkblue,bg=lightbg}
+\setbeamercolor{block title}{bg=gold,fg=white}
+\setbeamercolor{block body}{bg=lightbg,fg=darkblue}
+\setbeamercolor{item}{fg=gold}
+
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+
+\title[L'Art, la Beaute et les Maths]{\textbf{L'Art, la Beaute et les Mathematiques}}
+\subtitle{Grand Oral -- Bac 2026}
+\author{Zeineb}
+\institute{Specialite Mathematiques}
+\date{}
+
+\begin{document}
+
+% Title slide
+\begin{frame}
+\titlepage
+\end{frame}
+
+% Outline
+\begin{frame}{Plan de l'expose}
+\tableofcontents
+\end{frame}
+
+% Section 1
+\section{Introduction}
+\begin{frame}{Problematique}
+\begin{block}{Question centrale}
+Comment les mathematiques, a travers le nombre d'or et la suite de Fibonacci, structurent-elles notre perception de la beaute dans l'art et la nature ?
+\end{block}
+
+\vspace{0.5cm}
+\textbf{Un parcours de la Seconde a la Terminale :}
+\begin{itemize}
+    \item \textbf{Seconde} : nombres irrationnels ($\varphi = \frac{1+\sqrt{5}}{2}$)
+    \item \textbf{Premiere} : suites numeriques (Fibonacci)
+    \item \textbf{Terminale} : limites ($F_{n+1}/F_n \to \varphi$)
+\end{itemize}
+\end{frame}
+
+% Section 2
+\section{Le nombre d'or}
+\begin{frame}{Definition du nombre d'or}
+\begin{definition}
+Le \textbf{nombre d'or} $\varphi$ est l'unique reel positif verifiant :
+\[
+\varphi^2 = \varphi + 1
+\]
+\end{definition}
+
+\vspace{0.3cm}
+Resolution de $\varphi^2 - \varphi - 1 = 0$ :
+\[
+\boxed{\varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}6180339887\ldots}
+\]
+
+\vspace{0.3cm}
+\begin{alertblock}{Propriete fondamentale}
+$\varphi$ est \textbf{irrationnel} : son developpement decimal est infini et non periodique.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}{Demonstration de l'irrationalite (Seconde)}
+\textbf{Preuve par l'absurde :}
+
+\vspace{0.3cm}
+Supposons $\varphi = \frac{p}{q}$ avec $p,q \in \mathbb{N}^*$ premiers entre eux.
+
+\vspace{0.2cm}
+\begin{enumerate}
+    \item $\left(\frac{p}{q}\right)^2 = \frac{p}{q} + 1 \Rightarrow \frac{p^2}{q^2} = \frac{p+q}{q}$
+    \item Donc $p^2 = q(p+q)$, ainsi $q$ divise $p^2$
+    \item Comme $\gcd(p,q)=1$, on a $q=1$
+    \item Ainsi $\varphi = p \in \mathbb{N}$
+    \item Or $1 < \varphi < 2$ : \textbf{contradiction}
+\end{enumerate}
+
+\vspace{0.3cm}
+\begin{block}{Conclusion}
+$\varphi$ est irrationnel. Il n'apparait jamais exactement dans la nature ou l'art, seulement de maniere approchee.
+\end{block}
+\end{frame}
+
+\begin{frame}{Proprietes remarquables}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Fraction continue :}
+\[
+\varphi = [1; 1, 1, 1, \ldots]
+\]
+\[
+\varphi = 1 + \cfrac{1}{1 + \cfrac{1}{1 + \cfrac{1}{1 + \cdots}}}
+\]
+
+\vspace{0.3cm}
+\textbf{Autosimilarite :}
+\[
+\frac{1}{\varphi} = \varphi - 1 \approx 0{,}618
+\]
+
+\column{0.5\textwidth}
+\textbf{Section doree :}
+
+Un segment $[AB]$ est divise ``en moyenne et extreme raison'' par $C$ si :
+\[
+\frac{AB}{AC} = \frac{AC}{CB} = \varphi
+\]
+
+\begin{center}
+\begin{tikzpicture}[scale=0.8]
+\draw[thick,gold] (0,0) -- (6,0);
+\fill[darkblue] (0,0) circle (3pt) node[below] {$A$};
+\fill[darkblue] (3.708,0) circle (3pt) node[below] {$C$};
+\fill[darkblue] (6,0) circle (3pt) node[below] {$B$};
+\draw[<->,gold] (0,0.5) -- (3.708,0.5) node[midway,above] {$\varphi$};
+\draw[<->,gold] (3.708,0.5) -- (6,0.5) node[midway,above] {$1$};
+\end{tikzpicture}
+\end{center}
+\end{columns}
+\end{frame}
+
+% Section 3
+\section{La suite de Fibonacci}
+\begin{frame}{Definition (Premiere)}
+\begin{definition}
+La \textbf{suite de Fibonacci} $(F_n)$ est definie par :
+\[
+F_0 = 0, \quad F_1 = 1, \quad F_{n+2} = F_{n+1} + F_n
+\]
+\end{definition}
+
+\vspace{0.3cm}
+\begin{center}
+\begin{tabular}{c|ccccccccccc}
+\toprule
+$n$ & 0 & 1 & 2 & 3 & 4 & 5 & 6 & 7 & 8 & 9 & 10 \\
+\midrule
+$F_n$ & 0 & 1 & 1 & 2 & 3 & 5 & 8 & 13 & 21 & 34 & 55 \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\textbf{Origine :} Probleme des lapins (Fibonacci, 1202, \textit{Liber Abaci})
+\end{frame}
+
+\begin{frame}{Convergence vers $\varphi$ (Terminale)}
+\begin{theoreme}
+Soit $u_n = \dfrac{F_{n+1}}{F_n}$ pour $n \geq 1$. Alors :
+\[
+\lim_{n \to +\infty} u_n = \varphi
+\]
+\end{theoreme}
+
+\vspace{0.3cm}
+\textbf{Demonstration :}
+\begin{enumerate}
+    \item \textbf{Relation de recurrence :} $u_{n+1} = 1 + \frac{1}{u_n}$
+    \item \textbf{Point fixe :} $f(x) = 1 + \frac{1}{x}$ verifie $f(\varphi) = \varphi$
+    \item \textbf{Majoration :} $|u_{n+1} - \varphi| = \frac{|u_n - \varphi|}{u_n \varphi} < \frac{|u_n - \varphi|}{2}$
+    \item \textbf{Conclusion :} $|u_n - \varphi| < \dfrac{|u_1 - \varphi|}{2^{n-1}} \to 0$
+\end{enumerate}
+\end{frame}
+
+\begin{frame}{Vitesse de convergence}
+\begin{center}
+\begin{tabular}{c|ccc}
+\toprule
+$n$ & $u_n = F_{n+1}/F_n$ & $|u_n - \varphi|$ & Rapport \\
+\midrule
+1 & 1,000000 & 0,618 & -- \\
+2 & 2,000000 & 0,382 & 0,618 \\
+3 & 1,500000 & 0,118 & 0,309 \\
+5 & 1,600000 & 0,018 & 0,367 \\
+10 & 1,618182 & 0,00015 & $\approx 0{,}382$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\vspace{0.3cm}
+\begin{block}{Vitesse}
+Convergence \textbf{geometrique} de raison $\frac{1}{\varphi^2} \approx 0{,}382$.
+\end{block}
+\end{frame}
+
+% Section 4
+\section{Art et Beaute}
+\begin{frame}{Applications artistiques}
+\begin{columns}
+\column{0.5\textwidth}
+\textbf{Architecture :}
+\begin{itemize}
+    \item Parthenon (rapport hauteur/largeur $\approx \varphi$)
+    \item Pyramides d'Egypte
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Peinture :}
+\begin{itemize}
+    \item Leonard de Vinci (\textit{Joconde})
+    \item Durer, Alberti
+\end{itemize}
+
+\column{0.5\textwidth}
+\textbf{Musique :}
+\begin{itemize}
+    \item Octave $2:1$, quinte $3:2$
+    \item Piano : 8+5=13 touches par octave
+\end{itemize}
+
+\vspace{0.3cm}
+\textbf{Nature :}
+\begin{itemize}
+    \item Spirales des tournesols
+    \item Coquillages (spirale logarithmique)
+    \item Angle d'or : $137{,}5°$
+\end{itemize}
+\end{columns}
+\end{frame}
+
+\begin{frame}{La spirale doree}
+\begin{center}
+\begin{tikzpicture}[scale=0.6]
+\def\fib{1,1,2,3,5,8}
+\coordinate (O) at (0,0);
+\foreach \n [count=\i] in \fib {
+    \pgfmathsetmacro{\a}{mod(\i-1,4)}
+    \ifnum\a=0
+        \draw[gold,thick] (O) arc (180:90:\n/2);
+        \coordinate (O) at ($(O)+(0,\n/2)$);
+    \fi
+    \ifnum\a=1
+        \draw[gold,thick] (O) arc (90:0:\n/2);
+        \coordinate (O) at ($(O)+(\n/2,0)$);
+    \fi
+    \ifnum\a=2
+        \draw[gold,thick] (O) arc (0:-90:\n/2);
+        \coordinate (O) at ($(O)+(0,-\n/2)$);
+    \fi
+    \ifnum\a=3
+        \draw[gold,thick] (O) arc (-90:-180:\n/2);
+        \coordinate (O) at ($(O)+(-\n/2,0)$);
+    \fi
+}
+\end{tikzpicture}
+\end{center}
+
+\vspace{0.3cm}
+\begin{block}{Equation}
+Spirale logarithmique : $r = a \cdot e^{b\theta}$
+\end{block}
+\end{frame}
+
+\begin{frame}{Debat : mythe ou realite ?}
+\begin{columns}
+\column{0.5\textwidth}
+\begin{block}{Arguments POUR}
+\begin{itemize}
+    \item Phyllotaxies optimales
+    \item Coquillages logarithmiques
+    \item Proportions faciales
+\end{itemize}
+\end{block}
+
+\column{0.5\textwidth}
+\begin{alertblock}{Arguments CONTRE}
+\begin{itemize}
+    \item $\varphi$ irrationnel : impossible exact
+    \item Ajustements a posteriori
+    \item Art contemporain = rupture
+\end{itemize}
+\end{alertblock}
+\end{columns}
+
+\vspace{0.5cm}
+\begin{center}
+\textbf{Question philosophique :}\\
+Le nombre d'or est-il une \textit{decouverte} ou une \textit{invention} ?
+\end{center}
+\end{frame}
+
+% Section 5
+\section{Conclusion}
+\begin{frame}{Conclusion}
+\begin{block}{Bilan}
+\begin{itemize}
+    \item Coherence du parcours Seconde--Terminale
+    \item Les mathematiques comme langage de la beaute
+    \item Interdisciplinarite : maths, arts, philosophie
+\end{itemize}
+\end{block}
+
+\vspace{0.5cm}
+\begin{alertblock}{Ouverture}
+\begin{itemize}
+    \item Platon : beaute objective et ideale
+    \item Kant : beaute subjective (le gout)
+    \item L'art contemporain remet-il en cause ces canons ?
+\end{itemize}
+\end{alertblock}
+
+\vspace{0.3cm}
+\begin{center}
+\textit{``Les mathematiques sont l'alphabet avec lequel Dieu a ecrit l'univers.''}\\
+--- Galileo Galilei
+\end{center}
+\end{frame}
+
+\begin{frame}
+\begin{center}
+\Huge \textcolor{gold}{Merci de votre attention !}
+
+\vspace{1cm}
+\large Questions ?
+\end{center}
+\end{frame}
+
+\end{document}

@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Grand Oral - Zeineb (Art, Beauté & Maths)</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js" onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Roboto, sans-serif;
+            background: #f5f2ed;
+            color: #1e1e2a;
+            line-height: 1.6;
+        }
+        .app { max-width: 1000px; margin: 0 auto; padding: 20px; }
+        .header {
+            background: linear-gradient(135deg, #1f2a38, #2c3e50);
+            color: #f0eae3;
+            padding: 30px 30px 20px;
+            border-radius: 20px 20px 0 0;
+            text-align: center;
+        }
+        .header h1 { font-size: 2rem; font-weight: 300; letter-spacing: 1px; }
+        .header h1 span { font-weight: 700; color: #e8c88a; }
+        .header .sub { font-size: 0.95rem; opacity: 0.8; }
+        .header .badge {
+            display: inline-block;
+            background: #e8c88a;
+            color: #1f2a38;
+            padding: 4px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            font-size: 0.8rem;
+            margin-top: 8px;
+        }
+        .nav {
+            background: white;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 4px;
+            padding: 12px 20px;
+            border-bottom: 2px solid #ddd6cc;
+        }
+        .nav button {
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            font-weight: 500;
+            color: #4a4a5a;
+            border-radius: 30px;
+            cursor: pointer;
+            transition: 0.2s;
+            font-size: 0.85rem;
+        }
+        .nav button:hover { background: #eee8e0; }
+        .nav button.active { background: #1f2a38; color: #f0eae3; }
+
+        .content {
+            background: white;
+            padding: 30px 35px;
+            border-radius: 0 0 20px 20px;
+            box-shadow: 0 8px 30px rgba(0,0,0,0.06);
+            min-height: 500px;
+        }
+        .section { display: none; animation: fade 0.3s ease; }
+        .section.active { display: block; }
+        @keyframes fade { 0% { opacity: 0.4; transform: translateY(5px); } 100% { opacity: 1; transform: translateY(0); } }
+
+        .section h2 {
+            font-size: 1.6rem;
+            font-weight: 500;
+            color: #1f2a38;
+            border-left: 5px solid #e8c88a;
+            padding-left: 16px;
+            margin-bottom: 20px;
+        }
+        .section h3 {
+            font-size: 1.2rem;
+            font-weight: 600;
+            color: #2c3e50;
+            margin-top: 24px;
+            margin-bottom: 10px;
+        }
+        .highlight-box {
+            background: #f4efe8;
+            border-left: 4px solid #e8c88a;
+            padding: 16px 20px;
+            border-radius: 0 8px 8px 0;
+            margin: 16px 0;
+        }
+        .formula {
+            background: #f8f6f1;
+            padding: 12px 20px;
+            border-radius: 8px;
+            text-align: center;
+            margin: 12px 0;
+            font-size: 1.1rem;
+        }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin: 16px 0; }
+        .card { background: #f8f6f1; padding: 16px 20px; border-radius: 12px; }
+        .card h4 { margin-top: 0; color: #1f2a38; }
+        .tag {
+            display: inline-block;
+            background: #e8c88a;
+            color: #1f2a38;
+            font-size: 0.65rem;
+            font-weight: 700;
+            padding: 2px 10px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            margin-right: 4px;
+        }
+        .tag.sec { background: #b8d4c0; }
+        .tag.prem { background: #b8cce4; }
+        .tag.term { background: #e8c88a; }
+
+        .questions-list { list-style: none; padding: 0; }
+        .questions-list li {
+            background: #f8f6f1;
+            padding: 14px 18px;
+            margin-bottom: 12px;
+            border-radius: 8px;
+            border-left: 3px solid #e8c88a;
+        }
+        .questions-list li strong { color: #1f2a38; }
+        .questions-list .reponse {
+            margin-top: 6px;
+            padding: 8px 12px;
+            background: #fff;
+            border-radius: 6px;
+            font-size: 0.95rem;
+            color: #2d3a4a;
+            border: 1px solid #e0d6c8;
+        }
+        .btn-download {
+            display: inline-block;
+            background: #1f2a38;
+            color: white;
+            padding: 8px 20px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 500;
+            margin-top: 10px;
+        }
+        .footer {
+            text-align: center;
+            color: #888;
+            font-size: 0.85rem;
+            padding: 24px 0 12px;
+            border-top: 1px solid #ddd6cc;
+            margin-top: 30px;
+        }
+        @media (max-width: 700px) {
+            .header h1 { font-size: 1.4rem; }
+            .content { padding: 20px; }
+            .grid-2 { grid-template-columns: 1fr; }
+            .nav button { font-size: 0.7rem; padding: 6px 10px; }
+        }
+    </style>
+</head>
+<body>
+<div class="app">
+    <div class="header">
+        <h1>🎨 <span>Art, Beauté & Mathématiques</span></h1>
+        <div class="sub">Grand Oral — Spécialité Mathématiques</div>
+        <div class="badge">Zeineb • Nombre d'or • Fibonacci • Limites</div>
+    </div>
+
+    <div class="nav" id="nav">
+        <button class="active" data-section="intro">📖 Introduction</button>
+        <button data-section="part1">🌿 I. Nature inspire</button>
+        <button data-section="part2">🏭 II. Industrialiser</button>
+        <button data-section="part3">🎯 III. Conclusion</button>
+        <button data-section="questions">❓ Questions</button>
+    </div>
+
+    <div class="content">
+        <!-- INTRODUCTION -->
+        <div class="section active" id="section-intro">
+            <h2>Introduction</h2>
+            <p><strong>Problématique :</strong> <em>Comment les mathématiques, en particulier le nombre d'or et la suite de Fibonacci, permettent-elles de comprendre, d'imiter et d'industrialiser la beauté présente dans la nature ?</em></p>
+            <div class="highlight-box">
+                <strong>🎯 Plan de Zeineb (10 min)</strong>
+                <ol style="margin-top:8px;">
+                    <li><strong>I. La nature inspire l'homme</strong> — Observation des proportions naturelles (coquillages, plantes) → découverte du nombre d'or (2nde) et de la suite de Fibonacci (1ère).</li>
+                    <li><strong>II. Industrialiser la beauté</strong> — Formalisation mathématique : la limite du rapport de Fibonacci (Terminale) comme outil pour créer des œuvres, architectures et designs harmonieux.</li>
+                    <li><strong>III. Conclusion & ouverture</strong> — La beauté est-elle réductible à une formule ? Limites et richesses de cette approche.</li>
+                </ol>
+            </div>
+        </div>
+
+        <!-- PARTIE I -->
+        <div class="section" id="section-part1">
+            <h2>🌿 I. La beauté de la nature inspire l'homme</h2>
+            <p><em>« La nature est le plus grand artiste. »</em> Les hommes observent des structures harmonieuses : coquilles de nautile, disposition des pétales, branches d'arbres.</p>
+
+            <h3><span class="tag sec">2nde</span> Le nombre d'or, une proportion remarquable</h3>
+            <p>Un segment est coupé en <strong>extrême et moyenne raison</strong> si le rapport du tout sur le grand est égal au rapport du grand sur le petit :</p>
+            <div class="formula">$$ \frac{a+b}{a} = \frac{a}{b} = \varphi $$</div>
+            <p>En posant <em>a</em> = φ et <em>b</em> = 1, on obtient l'équation :</p>
+            <div class="formula">$$ \varphi^2 = \varphi + 1 $$</div>
+            <div class="highlight-box">
+                <strong>🔑 Point programme (2nde) :</strong> La résolution complète de $\varphi^2 - \varphi - 1 = 0$ avec le discriminant $\Delta$ est une notion de <strong>1ère</strong>. En 2nde, on découvre que $\varphi$ est un <strong>nombre irrationnel</strong> (car $\sqrt{5}$ l'est). On admet ou on vérifie par substitution que sa valeur positive est $\varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}618$. La démonstration de l'irrationalité de $\sqrt{5}$ est au programme de 2nde.
+            </div>
+
+            <h3><span class="tag prem">1ère</span> La suite de Fibonacci, modèle de croissance naturelle</h3>
+            <p>En 1202, Fibonacci modélise la croissance d'une population de lapins par la suite :</p>
+            <div class="formula">$$ F_0 = 0,\; F_1 = 1,\; F_n = F_{n-1} + F_{n-2} \;(n \ge 2) $$</div>
+            <p>Termes : $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, \dots$</p>
+            <div class="highlight-box">
+                <strong>🔑 Point programme (1ère) :</strong> En 1ère, on étudie les <strong>suites définies par récurrence</strong>. On constate expérimentalement (à la calculatrice) que le rapport $\frac{F_{n+1}}{F_n}$ se rapproche de 1,618. <br>
+                <em>La formule de Binet $F_n = \frac{\varphi^n - \psi^n}{\sqrt{5}}$ existe, mais sa démonstration par <strong>récurrence</strong> est au programme de <strong>Terminale</strong> (spé maths). On peut la mentionner comme un approfondissement.</em>
+            </div>
+        </div>
+
+        <!-- PARTIE II -->
+        <div class="section" id="section-part2">
+            <h2>🏭 II. Industrialiser la beauté grâce aux mathématiques</h2>
+            <p>Comment passer de l'observation à la <strong>création</strong> ? Les artistes et architectes ont cherché à reproduire ces proportions, et les mathématiques donnent les outils pour le faire avec rigueur.</p>
+
+            <h3><span class="tag term">Terminale</span> La limite pour formaliser l'idée</h3>
+            <p>La notion de <strong>limite</strong> (programme de Terminale) permet de transformer la conjecture en théorème :</p>
+            <div class="highlight-box">
+                <strong>Théorème :</strong> $$ \lim_{n \to +\infty} \frac{F_{n+1}}{F_n} = \varphi $$
+            </div>
+
+            <h4>Démonstration (niveau Terminale)</h4>
+            <p>On pose $u_n = \dfrac{F_{n+1}}{F_n}$. Alors :</p>
+            <div class="formula">$$ u_{n+1} = \frac{F_{n+2}}{F_{n+1}} = \frac{F_{n+1}+F_n}{F_{n+1}} = 1 + \frac{1}{u_n} $$</div>
+            <p>On démontre (par encadrement ou monotonie) que $(u_n)$ converge vers une limite $\ell > 0$. Par passage à la limite :</p>
+            <div class="formula">$$ \ell = 1 + \frac{1}{\ell} \;\Longrightarrow\; \ell^2 = \ell + 1 \;\Longrightarrow\; \ell = \varphi $$</div>
+            <p>(on écarte la solution négative car $u_n > 0$).</p>
+
+            <h3>Application à l'art et au design</h3>
+            <div class="grid-2">
+                <div class="card">
+                    <h4>🏛️ Architecture</h4>
+                    <ul>
+                        <li>Parthénon (façade en rectangle d'or)</li>
+                        <li>Le Modulor du Corbusier (échelle basée sur φ)</li>
+                        <li>Pyramides de Gizeh</li>
+                    </ul>
+                </div>
+                <div class="card">
+                    <h4>🖼️ Peinture & Design</h4>
+                    <ul>
+                        <li>La Joconde (composition)</li>
+                        <li>Dali, « La Dernière Cène »</li>
+                        <li>Logos modernes (Apple, Twitter)</li>
+                    </ul>
+                </div>
+            </div>
+            <p><em>Le nombre d'or devient un <strong>outil de conception</strong> : il permet d'industrialiser l'harmonie, de la rendre reproductible et mesurable.</em></p>
+        </div>
+
+        <!-- PARTIE III -->
+        <div class="section" id="section-part3">
+            <h2>🎯 III. Conclusion & ouverture</h2>
+            <p><strong>Bilan :</strong> Les mathématiques offrent un pont entre l'observation de la nature et la création humaine.</p>
+            <ul>
+                <li>La <strong>suite de Fibonacci</strong> (1ère) modélise la croissance.</li>
+                <li>Le <strong>nombre d'or</strong> (2nde) en est la proportion idéale.</li>
+                <li>La <strong>limite</strong> (Terminale) en donne la preuve et l'outil pour l'appliquer.</li>
+            </ul>
+            <div class="highlight-box">
+                <strong>💡 Ouverture critique :</strong> La beauté est-elle réductible à une formule ? 
+                <ul>
+                    <li>Oui, pour les proportions et l'harmonie visuelle.</li>
+                    <li>Non, car la beauté dépend aussi de l'émotion, du contexte, de la culture.</li>
+                    <li>Les mathématiques <strong>éclairent</strong> la beauté, elles ne la <strong>réduisent</strong> pas.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- QUESTIONS -->
+        <div class="section" id="section-questions">
+            <h2>❓ Questions du jury (avec éléments de réponse)</h2>
+            <p><em>Jury : 1 prof de maths + 1 prof d'une autre discipline (arts, philo, SVT).</em></p>
+
+            <h3>🧑‍🏫 Questions du professeur de mathématiques</h3>
+            <ul class="questions-list">
+                <li>
+                    <strong>« En Seconde, comment justifier que $\varphi = \frac{1+\sqrt{5}}{2}$ sans utiliser le discriminant ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « En Seconde, on ne calcule pas le discriminant. On peut vérifier par substitution que $\frac{1+\sqrt{5}}{2}$ est bien solution de $x^2 = x + 1$. On peut aussi partir de la construction géométrique du rectangle d'or pour arriver à cette valeur. La résolution complète par $\Delta$ sera vue en Première. »</div>
+                </li>
+                <li>
+                    <strong>« Pouvez-vous démontrer la convergence de la suite $(u_n)$ sans utiliser le théorème du point fixe ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « On peut montrer que la suite $(u_n)$ est bornée entre 1 et 2. Ensuite, on étudie les sous-suites $(u_{2n})$ et $(u_{2n+1})$ : on montre qu'elles sont monotones et convergent vers la même limite $\ell$, ce qui prouve la convergence de $(u_n)$. »</div>
+                </li>
+                <li>
+                    <strong>« En Première, vous parlez de la formule de Binet. Comment la démontre-t-on ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « La démonstration utilise le <strong>raisonnement par récurrence</strong>, qui est une notion de <strong>Terminale</strong>. En Première, on peut juste l'énoncer pour montrer le lien avec $\varphi$, mais on ne la démontre pas. C'est un bel exemple de progression : on la découvre en 1ère, on la prouve en Terminale. »</div>
+                </li>
+                <li>
+                    <strong>« Que devient la limite si on prend $G_0=2, G_1=3$ ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « La limite reste $\varphi$ pour toute suite vérifiant la même récurrence $G_{n+2}=G_{n+1}+G_n$, tant que les premiers termes ne sont pas nuls. C'est dû au fait que la solution générale est $G_n = A\varphi^n + B\psi^n$, et comme $|\psi|<1$, le terme en $\psi^n$ tend vers 0. Le rapport tend donc vers $\varphi$. »</div>
+                </li>
+            </ul>
+
+            <h3>🎨 Questions du professeur d'une autre discipline</h3>
+            <ul class="questions-list">
+                <li>
+                    <strong>« Donnez un exemple précis où le nombre d'or est utilisé dans une œuvre d'art et expliquez-le. »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « Le Parthénon à Athènes. Sa façade s'inscrit dans un rectangle d'or : la hauteur totale divisée par la largeur donne environ 1,618. Les architectes grecs ont utilisé cette proportion pour créer une impression d'équilibre et de perfection visuelle. »</div>
+                </li>
+                <li>
+                    <strong>« La beauté peut-elle se réduire à une formule mathématique ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « Je pense que non. Le nombre d'or est un outil puissant, mais la beauté est aussi émotionnelle et culturelle. Une œuvre peut être mathématiquement parfaite et nous laisser froids, ou mathématiquement "imparfaite" et nous toucher. Les mathématiques éclairent la beauté, mais ne la remplacent pas. »</div>
+                </li>
+                <li>
+                    <strong>« Pourquoi observe-t-on la suite de Fibonacci dans la nature (tournesols, pommes de pin) ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « C'est un problème d'<strong>optimisation</strong>. Les graines de tournesol sont disposées en spirales selon des angles de 137,5° (angle d'or) pour maximiser le nombre de graines et minimiser les espaces vides. Cet arrangement est génétiquement avantageux et a été sélectionné par l'évolution. »</div>
+                </li>
+                <li>
+                    <strong>« Le nombre d'or a-t-il été utilisé consciemment par les artistes de la Renaissance ? »</strong>
+                    <div class="reponse"><strong>Élément de réponse :</strong> « Oui, notamment Luca Pacioli, qui a écrit "De Divina Proportione" en 1509, illustré par Léonard de Vinci. Ils considéraient le nombre d'or comme une "divine proportion" reflétant l'harmonie de l'univers. Léonard l'a utilisé dans ses compositions, comme dans "La Joconde" ou "L'Homme de Vitruve". »</div>
+                </li>
+            </ul>
+        </div>
+    </div>
+    <div class="footer">Préparation Grand Oral — Zeineb · Suivi des programmes officiels (2nde, 1ère, Tle)</div>
+</div>
+
+<script>
+    const buttons = document.querySelectorAll('.nav button');
+    const sections = {
+        intro: document.getElementById('section-intro'),
+        part1: document.getElementById('section-part1'),
+        part2: document.getElementById('section-part2'),
+        part3: document.getElementById('section-part3'),
+        questions: document.getElementById('section-questions')
+    };
+
+    buttons.forEach(btn => {
+        btn.addEventListener('click', function() {
+            buttons.forEach(b => b.classList.remove('active'));
+            Object.values(sections).forEach(s => s.classList.remove('active'));
+            this.classList.add('active');
+            const sectionId = this.dataset.section;
+            if (sections[sectionId]) sections[sectionId].classList.add('active');
+            setTimeout(() => {
+                if (window.renderMathInElement) {
+                    renderMathInElement(document.body, {
+                        delimiters: [
+                            {left: '$$', right: '$$', display: true},
+                            {left: '$', right: '$', display: false}
+                        ]
+                    });
+                }
+            }, 100);
+        });
+    });
+</script>
+</body>
+</html>

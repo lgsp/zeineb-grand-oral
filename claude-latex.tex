@@ -1,0 +1,428 @@
+% ===================================================================
+% Grand Oral — L'art, la beauté et les mathématiques
+% Préparation pour Zeineb — Terminale Spécialité Mathématiques
+% Compiler avec : pdflatex grand_oral_zeineb.tex (2 passes)
+% ===================================================================
+\documentclass[a4paper,12pt]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+
+\usepackage[top=2.5cm,bottom=2.5cm,left=2.8cm,right=2.8cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm}
+\usepackage{mathtools}
+\usepackage{array,booktabs,longtable}
+\usepackage{tcolorbox}
+\tcbuselibrary{skins,theorems,breakable}
+\usepackage{tikz}
+\usetikzlibrary{calc,shapes,decorations.markings}
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{xcolor}
+\usepackage{enumitem}
+\usepackage[protrusion=false,expansion=false]{microtype}
+\usepackage{titlesec}
+\usepackage{fancyhdr}
+\usepackage{hyperref}
+\usepackage{mdframed}
+
+% ── Couleurs ──────────────────────────────────────────────────────
+\definecolor{or}{RGB}{169,128,50}
+\definecolor{orpale}{RGB}{220,195,120}
+\definecolor{encre}{RGB}{26,22,16}
+\definecolor{vertfib}{RGB}{74,124,111}
+\definecolor{bleulim}{RGB}{61,90,128}
+\definecolor{parchemin}{RGB}{247,242,232}
+\definecolor{ligne}{RGB}{210,195,160}
+
+% ── Mise en page ──────────────────────────────────────────────────
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\textcolor{or}{Grand Oral — Terminale Maths}}
+\fancyhead[R]{\small\textcolor{gray}{L'art, la beauté et les mathématiques}}
+\fancyfoot[C]{\small\textcolor{gray}{\thepage}}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0pt}
+
+% ── Titres ────────────────────────────────────────────────────────
+\titleformat{\section}
+  {\large\bfseries\color{or}}{}{0em}{\thesection\quad}
+  [\vspace{-4pt}\textcolor{ligne}{\hrule height 0.8pt}\vspace{4pt}]
+
+\titleformat{\subsection}
+  {\normalsize\bfseries\color{encre}}{}{0em}{\thesubsection\quad}
+
+\titlespacing{\section}{0pt}{16pt}{8pt}
+\titlespacing{\subsection}{0pt}{10pt}{4pt}
+
+% ── Boîtes tcolorbox ──────────────────────────────────────────────
+\tcbset{
+  base/.style={
+    colframe=or, colback=parchemin!60,
+    fonttitle=\bfseries\small,
+    arc=2pt, boxrule=0.8pt,
+    left=8pt, right=8pt, top=6pt, bottom=6pt,
+    breakable
+  }
+}
+
+\newtcolorbox{theorembox}[1][]{
+  base, colframe=or, colback=parchemin!60,
+  title={#1}
+}
+\newtcolorbox{fibbox}[1][]{
+  base, colframe=vertfib, colback=vertfib!6,
+  title={#1}
+}
+\newtcolorbox{limitbox}[1][]{
+  base, colframe=bleulim, colback=bleulim!6,
+  title={#1}
+}
+\newtcolorbox{jurybox}[1][]{
+  base, colframe=red!60!black, colback=red!4,
+  title={\textcolor{red!60!black}{Question jury — #1}}
+}
+
+% ── Théorèmes ─────────────────────────────────────────────────────
+\newtheoremstyle{goldstyle}
+  {8pt}{8pt}{\itshape}{0pt}{\bfseries\color{or}}{.}{0.5em}{}
+\theoremstyle{goldstyle}
+\newtheorem{theoreme}{Théorème}[section]
+\newtheorem{proposition}[theoreme]{Proposition}
+\newtheorem*{propriete}{Propriété}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Définition}[section]
+\newtheorem{exemple}{Exemple}[section]
+
+% ── Macros ────────────────────────────────────────────────────────
+\newcommand{\N}{\mathbb{N}}
+\newcommand{\Q}{\mathbb{Q}}
+\newcommand{\R}{\mathbb{R}}
+\newcommand{\vp}{\varphi}
+\newcommand{\abs}[1]{\left|#1\right|}
+
+% ──────────────────────────────────────────────────────────────────
+\begin{document}
+% ──────────────────────────────────────────────────────────────────
+
+\begin{titlepage}
+\centering
+\vspace*{3cm}
+{\Large\bfseries\color{or} Grand Oral --- Terminale Spécialité Mathématiques}\\[0.4cm]
+{\color{ligne}\hrule height 1pt}\vspace{0.8cm}
+{\LARGE\bfseries\color{encre} L'art, la beauté et les mathématiques}\\[0.5cm]
+{\Large\itshape Le nombre d'or, la suite de Fibonacci et les limites}\\[2cm]
+\begin{tikzpicture}
+  \node[draw=or,line width=1pt,circle,inner sep=8pt,
+        fill=parchemin] (phi) {\Huge$\varphi$};
+\end{tikzpicture}
+\\[2cm]
+{\normalsize\color{gray} Préparation personnalisée pour \textbf{Zeineb}}\\[0.3cm]
+{\normalsize\color{gray} Baccalauréat général --- Épreuve orale terminale}\\[0.3cm]
+{\normalsize\color{gray} Programme officiel Éduscol (Seconde, Première, Terminale)}
+\vfill
+{\small\color{gray} Document compilé avec \LaTeX\ --- Didáskalos Manthanon}
+\end{titlepage}
+
+% ──────────────────────────────────────────────────────────────────
+\tableofcontents
+\clearpage
+
+% ══════════════════════════════════════════════════════════════════
+\section{Présentation de l'épreuve}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Format du Grand Oral}
+
+Le Grand Oral est une épreuve du baccalauréat général qui dure \textbf{20 minutes}, précédées de 20 minutes de préparation. Elle se déroule devant un jury de \textbf{deux professeurs}, dont un seul est spécialiste de la discipline concernée.
+
+\begin{theorembox}[Structure des 20 minutes]
+\begin{description}[leftmargin=3cm, labelwidth=2.8cm]
+  \item[\textcolor{or}{Phase 1} (5 min)] Exposé par la candidate, sans interruption. Une fiche de plan est autorisée.
+  \item[\textcolor{or}{Phase 2} (10 min)] Échange approfondi avec le jury : approfondissement, questions de compréhension, déstabilisation bienveillante.
+  \item[\textcolor{or}{Phase 3} (5 min)] Lien avec le projet d'orientation post-bac.
+\end{description}
+\end{theorembox}
+
+\subsection{Question proposée}
+
+\begin{center}
+\begin{tcolorbox}[colframe=or,colback=encre!95,
+  fonttitle=\bfseries\color{or},
+  width=0.9\linewidth, arc=2pt]
+  \centering\Large\color{orpale}\itshape
+  « En quoi le nombre d'or est-il un pont\\
+  entre l'art, la beauté et les mathématiques ? »
+\end{tcolorbox}
+\end{center}
+
+\subsection{Ancrage dans les programmes officiels}
+
+Ce sujet mobilise trois années de programme de spécialité mathématiques :
+
+\begin{center}
+\begin{tikzpicture}[node distance=3.8cm, auto]
+  \tikzset{
+    block/.style={rectangle, draw=or, fill=parchemin, text width=3cm,
+                  align=center, rounded corners=2pt, minimum height=1.5cm,
+                  font=\small},
+    arrow/.style={->, >=latex, thick, color=or}
+  }
+  \node[block] (s) {\textbf{Seconde}\\\small Nombres irrationnels\\\small $\sqrt{2}, \sqrt{5} \notin \Q$};
+  \node[block, right of=s] (p) {\textbf{Première}\\\small Suites numériques\\\small Récurrence};
+  \node[block, right of=p] (t) {\textbf{Terminale}\\\small Limites de suites\\\small $F_{n+1}/F_n \to \vp$};
+  \draw[arrow] (s) -- (p);
+  \draw[arrow] (p) -- (t);
+\end{tikzpicture}
+\end{center}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Plan détaillé de l'exposé (Phase 1 — 5 minutes)}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Accroche (30 secondes)}
+
+Ouvrir par une question rhétorique destinée à susciter la curiosité des deux examinateurs :
+
+\begin{quote}\itshape
+« Pourquoi la façade du Parthénon, une coquille de nautile et la disposition des graines d'un tournesol semblent-ils tous obéir à la même loi secrète ?  L'objet de mon exposé est de montrer que cette loi est mathématique, et que les artistes l'ont intuitivement perçue bien avant que les mathématiciens ne la formalisent. »
+\end{quote}
+
+Annoncer ensuite la structure : \textit{définition du nombre d'or $\to$ lien avec Fibonacci $\to$ démonstration de la limite $\to$ applications artistiques.}
+
+\subsection{Partie I — Le nombre d'or : définition et irrationalité (1 min)}
+
+\begin{definition}[Nombre d'or]
+On appelle \emph{nombre d'or} la valeur
+\[
+  \vp = \frac{1+\sqrt{5}}{2} \approx 1{,}6180339887\ldots
+\]
+C'est la solution positive de l'équation $x^2 - x - 1 = 0$, ou de manière équivalente, elle vérifie :
+\[
+  \vp^2 = \vp + 1.
+\]
+\end{definition}
+
+\textbf{Origine géométrique.} Un segment $[AB]$ est \emph{coupé en proportion dorée} en $C$ si :
+\[
+  \frac{AB}{AC} = \frac{AC}{CB}.
+\]
+En posant $AC = 1$ et $CB = x > 0$, on obtient $\frac{1+x}{1} = \frac{1}{x}$, soit $x^2 + x - 1 = 0$, d'où $x = \frac{-1+\sqrt{5}}{2} = \vp - 1 = 1/\vp$.
+
+\begin{proposition}
+$\vp$ est un nombre irrationnel.
+\end{proposition}
+\begin{proof}
+$\vp = \frac{1+\sqrt{5}}{2}$. Or $\sqrt{5}$ est irrationnel (preuve par l'absurde analogue à celle de $\sqrt{2}$, vue en seconde) : si $\sqrt{5} = p/q$ avec $\pgcd(p,q)=1$, alors $p^2 = 5q^2$, donc $5 \mid p$, puis $5 \mid q$, contradiction. La somme d'un rationnel et d'un irrationnel étant irrationnelle, $\vp \notin \Q$.
+\end{proof}
+
+\subsection{Partie II — La suite de Fibonacci (1 min 30)}
+
+\begin{fibbox}[Suite de Fibonacci --- rappel de Première]
+On définit la suite $(F_n)_{n \geq 0}$ par :
+\[
+  F_0 = 0, \quad F_1 = 1, \quad \forall n \geq 0,\ F_{n+2} = F_n + F_{n+1}.
+\]
+Premiers termes : $0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55, 89, 144, \ldots$
+\end{fibbox}
+
+On considère la suite des quotients de termes consécutifs :
+\[
+  r_n = \frac{F_{n+1}}{F_n}, \quad n \geq 1.
+\]
+De la relation $F_{n+2} = F_{n+1} + F_n$, on déduit immédiatement :
+\[
+  \boxed{r_{n+1} = 1 + \frac{1}{r_n}}
+\]
+
+\subsection{Partie III --- Démonstration de la limite (1 min 30)}
+
+\begin{limitbox}[Théorème central --- notion de limite (Terminale)]
+\[
+  \lim_{n \to +\infty} \frac{F_{n+1}}{F_n} = \vp = \frac{1+\sqrt{5}}{2}.
+\]
+\end{limitbox}
+
+\begin{proof}
+\textbf{Étape 1.} La suite $(r_n)$ est bien définie car $F_n \geq 1$ pour tout $n \geq 1$.
+
+\textbf{Étape 2 (admis à l'oral, ou sketch).} On peut montrer par récurrence que $(r_n)$ est bornée ($1 \leq r_n \leq 2$) et que les sous-suites paires et impaires sont respectivement croissante et décroissante, toutes deux bornées : elles convergent donc par le théorème de la limite monotone.
+
+\textbf{Étape 3 (à présenter au tableau).} On note $\ell = \lim_{n \to +\infty} r_n$. Par passage à la limite dans la relation $r_{n+1} = 1 + 1/r_n$ :
+\[
+  \ell = 1 + \frac{1}{\ell}, \quad \text{soit} \quad \ell^2 = \ell + 1.
+\]
+Les solutions sont $\frac{1 \pm \sqrt{5}}{2}$. Comme $r_n > 0$ pour tout $n$, on a $\ell \geq 0$, donc :
+\[
+  \ell = \frac{1+\sqrt{5}}{2} = \vp. \qquad \square
+\]
+\end{proof}
+
+\textbf{Vérification numérique à l'appui :}
+
+\begin{center}
+\begin{tabular}{rrrr}
+\toprule
+$n$ & $F_n$ & $F_{n+1}$ & $r_n = F_{n+1}/F_n$ \\
+\midrule
+1  & 1   & 1    & 1{,}000\,000\,000 \\
+2  & 1   & 2    & 2{,}000\,000\,000 \\
+3  & 2   & 3    & 1{,}500\,000\,000 \\
+5  & 5   & 8    & 1{,}600\,000\,000 \\
+8  & 21  & 34   & 1{,}619\,047\,619 \\
+10 & 55  & 89   & 1{,}618\,181\,818 \\
+12 & 144 & 233  & 1{,}618\,055\,556 \\
+15 & 610 & 987  & 1{,}618\,032\,787 \\
+\midrule
+$\infty$ & --- & --- & $\vp \approx 1{,}618\,033\,989$ \\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\subsection{Partie IV --- Ouverture artistique (30 secondes)}
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item \textbf{Architecture :} façade du Parthénon (447 av.~J.-C.), rapport largeur/hauteur $\approx \vp$.
+  \item \textbf{Renaissance :} Luca Pacioli, \textit{De Divina Proportione} (1509), illustré par Léonard de Vinci.
+  \item \textbf{Architecture moderne :} Le Corbusier, \textit{Modulor} (1948) — proportions humaines calées sur $\vp$.
+  \item \textbf{Musique :} Béla Bartók, \textit{Musique pour cordes, percussions et célesta} (1937) — structure en nombres de Fibonacci.
+  \item \textbf{Nature :} phyllotaxie des tournesols (spirales au nombre de Fibonacci : 34 et 55, ou 55 et 89).
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Résultats mathématiques complémentaires}
+% ══════════════════════════════════════════════════════════════════
+
+\subsection{Puissances de $\vp$ et suite de Fibonacci}
+
+\begin{proposition}[Formule de Binet]
+Pour tout $n \in \N$ :
+\[
+  F_n = \frac{\vp^n - \psi^n}{\sqrt{5}}, \quad \text{avec } \psi = \frac{1-\sqrt{5}}{2}.
+\]
+\end{proposition}
+
+\noindent Ce résultat peut être mentionné comme approfondissement : $F_n$ s'exprime avec les deux racines du polynôme $x^2 - x - 1$.
+
+\subsection{Fraction continue de $\vp$}
+
+De $\vp = 1 + 1/\vp$, en substituant récursivement :
+\[
+  \vp = 1 + \cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cdots}}}
+\]
+Les réduites de cette fraction continue sont exactement les $r_n = F_{n+1}/F_n$.
+
+\begin{theorembox}[Propriété remarquable]
+$\vp$ est "le plus difficile des irrationnels à approcher par des fractions" : pour tout rationnel $p/q$,
+\[
+  \abs{\vp - \frac{p}{q}} \geq \frac{c}{q^2}, \quad c = \frac{1}{\sqrt{5}}.
+\]
+C'est la constante de Markov. Cette optimalité explique pourquoi les plantes utilisent l'angle d'or pour maximiser la densité de feuillage.
+\end{theorembox}
+
+\subsection{Identité de Cassini}
+
+Pour tout $n \geq 1$ :
+\[
+  F_{n-1} F_{n+1} - F_n^2 = (-1)^n.
+\]
+Preuve par récurrence (exercice) : cette identité est à la base du paradoxe géométrique de la réarrangement de carrés de Fibonacci.
+
+% ══════════════════════════════════════════════════════════════════
+\section{Questions potentielles du jury et réponses conseillées}
+% ══════════════════════════════════════════════════════════════════
+
+\begin{jurybox}{Professeur de mathématiques}
+\textit{Pouvez-vous donner la définition rigoureuse de la limite d'une suite ?}\\[4pt]
+\textbf{Réponse :} La suite $(u_n)$ converge vers $\ell \in \R$ si pour tout $\varepsilon > 0$, il existe $N \in \N$ tel que pour tout $n \geq N$, $\abs{u_n - \ell} < \varepsilon$. Ici : $\abs{r_n - \vp} \to 0$, quantifié dans le tableau numérique.
+\end{jurybox}
+
+\begin{jurybox}{Professeur de mathématiques}
+\textit{Vous avez admis la convergence de $(r_n)$ — pouvez-vous esquisser une preuve ?}\\[4pt]
+\textbf{Réponse :} On montre par récurrence que $1 \leq r_n \leq 2$. Puis on prouve que $(r_{2n})$ est croissante et $(r_{2n+1})$ est décroissante, toutes deux bornées. Le théorème des suites monotones bornées assure la convergence. Les deux sous-limites vérifient la même équation, donc coïncident.
+\end{jurybox}
+
+\begin{jurybox}{Professeur de mathématiques}
+\textit{$\vp^2 = \vp + 1$. Que vaut $\vp^3$ ?}\\[4pt]
+\textbf{Réponse :} $\vp^3 = \vp \cdot \vp^2 = \vp(\vp+1) = \vp^2 + \vp = (\vp+1)+\vp = 2\vp + 1$. Plus généralement, $\vp^n = F_n \vp + F_{n-1}$ (formule de Binet sous forme matricielle).
+\end{jurybox}
+
+\begin{jurybox}{Professeur de mathématiques}
+\textit{L'équation a deux racines. Comment justifiez-vous le choix de $\vp$ ?}\\[4pt]
+\textbf{Réponse :} La seconde racine est $\psi = (1-\sqrt5)/2 \approx -0{,}618 < 0$. Or $r_n = F_{n+1}/F_n > 0$ pour tout $n \geq 1$. La limite, si elle existe, est positive. On retient donc $\vp$.
+\end{jurybox}
+
+\begin{jurybox}{Professeur d'une autre discipline}
+\textit{Le nombre d'or est-il vraiment dans la nature, ou est-ce une projection ?}\\[4pt]
+\textbf{Réponse :} Il y a une réalité biologique vérifiée : les plantes à croissance spiralée minimisent les interférences entre feuilles en poussant à l'angle d'or (environ $137{,}5°$), ce qui maximise l'exposition solaire. En revanche, de nombreuses \og{}apparitions\fg{} dans l'art sont exagérées a posteriori. Un esprit scientifique distingue les faits mesurés des mythes.
+\end{jurybox}
+
+\begin{jurybox}{Professeur d'une autre discipline}
+\textit{Qu'est-ce que la beauté mathématique pour vous ?}\\[4pt]
+\textbf{Réponse :} Elle naît souvent de la surprise : un résultat simple cache une structure profonde. Que des entiers construits par une règle enfantine ($F_{n+2}=F_n+F_{n+1}$) convergent vers un irrationnel lié à l'équation $x^2=x+1$ est frappant. G.~H.~Hardy écrit dans \textit{A Mathematician's Apology} (1940) : \og{}Il n'y a pas de place permanente en mathématiques pour un travail laid.\fg{}
+\end{jurybox}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Conseils pour la Phase 3 --- Projet d'orientation}
+% ══════════════════════════════════════════════════════════════════
+
+Préparer une réponse sincère et personnelle à la question \textit{« En quoi ce sujet éclaire-t-il votre projet d'études ? »}
+
+\begin{itemize}[leftmargin=1.5cm]
+  \item \textbf{Architecture / design graphique :} le nombre d'or comme outil concret de proportion.
+  \item \textbf{Biologie / médecine :} spirales dans les structures organiques (coquilles, ADN en double hélice, oreille interne).
+  \item \textbf{Mathématiques pures / CPGE :} prolonger vers les fractions continues, l'analyse complexe.
+  \item \textbf{Musique :} structures rythmiques de Fibonacci chez Bartók, Debussy.
+  \item \textbf{Informatique :} recherche de Fibonacci (tri par interpolation), représentation de Zeckendorf.
+\end{itemize}
+
+% ══════════════════════════════════════════════════════════════════
+\section{Visualisation — Spirale de Fibonacci (TikZ)}
+% ══════════════════════════════════════════════════════════════════
+
+\begin{center}
+\begin{tikzpicture}[scale=0.55]
+  % Carrés de Fibonacci
+  \def\fibseq{1,1,2,3,5,8,13}
+  % On dessine à la main les 7 premiers carrés
+  \draw[fill=parchemin!60, draw=or, line width=0.8pt] (0,0) rectangle (1,1);
+  \draw[fill=parchemin!40, draw=or!70, line width=0.8pt] (1,0) rectangle (2,1);
+  \draw[fill=parchemin!80, draw=vertfib, line width=0.8pt] (0,1) rectangle (2,3);
+  \draw[fill=parchemin!60, draw=bleulim, line width=0.8pt] (2,0) rectangle (5,3);
+  \draw[fill=parchemin!40, draw=or, line width=0.8pt] (0,-5) rectangle (5,0);
+  \draw[fill=parchemin!80, draw=vertfib, line width=0.8pt] (-8,-5) rectangle (0,3);
+  \draw[fill=parchemin!60, draw=bleulim, line width=0.8pt] (-8,-18) rectangle (5,-5);
+
+  % Arcs de spirale
+  \draw[or, line width=1.5pt] (1,0) arc[start angle=270,end angle=360,radius=1];
+  \draw[or, line width=1.5pt] (2,1) arc[start angle=180,end angle=270,radius=1];
+  \draw[or, line width=1.5pt] (0,3) arc[start angle=90,end angle=180,radius=2];
+  \draw[or, line width=1.5pt] (5,0) arc[start angle=0,end angle=90,radius=3];
+  \draw[or, line width=1.5pt] (0,-5) arc[start angle=270,end angle=360,radius=5];
+  \draw[or, line width=1.5pt] (-8,3) arc[start angle=90,end angle=180,radius=8];
+
+  % Labels
+  \node[font=\tiny\color{gray}] at (0.5,0.5) {1};
+  \node[font=\tiny\color{gray}] at (1.5,0.5) {1};
+  \node[font=\tiny\color{gray}] at (1,2) {2};
+  \node[font=\small\color{gray}] at (3.5,1.5) {3};
+  \node[font=\small\color{gray}] at (2.5,-2.5) {5};
+  \node[font=\normalsize\color{gray}] at (-4,1) {8};
+  \node[font=\large\color{gray}] at (-1.5,-11) {13};
+\end{tikzpicture}
+
+\medskip
+\small\textit{Spirale de Fibonacci — les arcs relient les coins des carrés successifs.\\
+Le rapport des côtés converge vers $\vp$.}
+\end{center}
+
+% ──────────────────────────────────────────────────────────────────
+\bigskip
+\begin{center}
+\textcolor{or}{\rule{0.6\linewidth}{0.4pt}}\\[0.3cm]
+\small\textcolor{gray}{\textit{Préparé avec soin pour Zeineb — Didáskalos Manthanon}}
+\end{center}
+
+\end{document}

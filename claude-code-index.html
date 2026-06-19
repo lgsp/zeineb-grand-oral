@@ -1,0 +1,1113 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Grand Oral — L'art, la beauté et les mathématiques</title>
+<script>
+MathJax = {
+  tex: { inlineMath: [['$','$'],['\\(','\\)']], displayMath: [['$$','$$'],['\\[','\\]']] },
+  options: { skipHtmlTags: ['script','noscript','style','textarea','pre'] }
+};
+</script>
+<script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,600;1,400&family=Cinzel:wght@400;600&family=Inter:wght@300;400;500&display=swap');
+
+  :root {
+    --or:       #C9A84C;
+    --or-pale:  #EDD98A;
+    --or-deep:  #8B6914;
+    --encre:    #1A1610;
+    --parchemin:#F7F2E8;
+    --ivoire:   #FBF8F0;
+    --gris:     #6B6355;
+    --ligne:    #DDD0B0;
+    --vert-fib: #4A7C6F;
+    --bleu-lim: #3D5A80;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'EB Garamond', Georgia, serif;
+    background: var(--ivoire);
+    color: var(--encre);
+    font-size: 17px;
+    line-height: 1.7;
+  }
+
+  /* ── HEADER ── */
+  header {
+    background: var(--encre);
+    padding: 3rem 2rem 2rem;
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+  header::before {
+    content: 'φ';
+    position: absolute;
+    font-family: 'Cinzel', serif;
+    font-size: 22rem;
+    color: rgba(201,168,76,0.06);
+    top: -4rem; left: 50%;
+    transform: translateX(-50%);
+    pointer-events: none;
+    letter-spacing: -1rem;
+  }
+  header .pre-title {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.7rem;
+    letter-spacing: 0.25em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.8rem;
+  }
+  header h1 {
+    font-family: 'Cinzel', serif;
+    font-size: clamp(1.4rem, 4vw, 2.4rem);
+    color: var(--ivoire);
+    line-height: 1.3;
+    margin-bottom: 0.5rem;
+  }
+  header h1 em {
+    color: var(--or-pale);
+    font-style: normal;
+  }
+  header .sub {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.8rem;
+    color: var(--gris);
+    letter-spacing: 0.1em;
+    margin-top: 0.8rem;
+  }
+  .phi-badge {
+    display: inline-block;
+    width: 3rem; height: 3rem;
+    border: 1.5px solid var(--or);
+    border-radius: 50%;
+    line-height: 3rem;
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--or);
+    margin-bottom: 1rem;
+  }
+
+  /* ── NAV TABS ── */
+  nav.tabs {
+    display: flex;
+    background: var(--encre);
+    border-top: 1px solid #333;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+  nav.tabs::-webkit-scrollbar { display: none; }
+  nav.tabs button {
+    flex: 1 0 auto;
+    padding: 0.9rem 1.2rem;
+    background: none;
+    border: none;
+    border-bottom: 3px solid transparent;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: #888;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: color .2s, border-color .2s;
+  }
+  nav.tabs button:hover { color: var(--or-pale); }
+  nav.tabs button.active {
+    color: var(--or);
+    border-bottom-color: var(--or);
+  }
+
+  /* ── LAYOUT ── */
+  .container { max-width: 860px; margin: 0 auto; padding: 2.5rem 1.5rem 4rem; }
+  .tab-content { display: none; }
+  .tab-content.active { display: block; }
+
+  /* ── HEADINGS ── */
+  h2 {
+    font-family: 'Cinzel', serif;
+    font-size: 1.4rem;
+    color: var(--or-deep);
+    margin: 2.5rem 0 1rem;
+    padding-bottom: 0.4rem;
+    border-bottom: 1px solid var(--ligne);
+  }
+  h3 {
+    font-family: 'EB Garamond', serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    color: var(--encre);
+    margin: 1.6rem 0 0.5rem;
+  }
+  p { margin-bottom: 0.9rem; }
+
+  /* ── CARDS ── */
+  .card {
+    background: var(--parchemin);
+    border: 1px solid var(--ligne);
+    border-left: 4px solid var(--or);
+    border-radius: 2px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+  }
+  .card.blue { border-left-color: var(--bleu-lim); }
+  .card.green { border-left-color: var(--vert-fib); }
+  .card-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.65rem;
+    letter-spacing: 0.18em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .card.blue .card-label { color: var(--bleu-lim); }
+  .card.green .card-label { color: var(--vert-fib); }
+
+  /* ── TIMELINE ── */
+  .timeline { margin: 1.5rem 0; }
+  .tl-item {
+    display: flex;
+    gap: 1.2rem;
+    margin-bottom: 1rem;
+    align-items: flex-start;
+  }
+  .tl-dot {
+    flex-shrink: 0;
+    width: 2.2rem; height: 2.2rem;
+    background: var(--or);
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-family: 'Cinzel', serif;
+    font-size: 0.8rem;
+    color: var(--encre);
+    font-weight: 600;
+  }
+  .tl-dot.blue { background: var(--bleu-lim); color: white; }
+  .tl-dot.green { background: var(--vert-fib); color: white; }
+  .tl-body { flex: 1; }
+  .tl-time {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.68rem;
+    color: var(--gris);
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  /* ── FORMULE BOX ── */
+  .formula-box {
+    background: var(--encre);
+    color: var(--or-pale);
+    border-radius: 4px;
+    padding: 1.2rem 1.5rem;
+    margin: 1rem 0;
+    text-align: center;
+    font-size: 1.1rem;
+  }
+
+  /* ── CANVAS GOLDEN SPIRAL ── */
+  .vis-wrapper {
+    background: var(--parchemin);
+    border: 1px solid var(--ligne);
+    border-radius: 4px;
+    padding: 1rem;
+    margin: 1.5rem 0;
+    text-align: center;
+  }
+  canvas { max-width: 100%; }
+  .vis-caption {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    color: var(--gris);
+    margin-top: 0.5rem;
+    font-style: italic;
+  }
+
+  /* ── FIBONACCI TABLE ── */
+  .fib-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.82rem;
+    margin: 1rem 0;
+  }
+  .fib-table th {
+    background: var(--encre);
+    color: var(--or);
+    padding: 0.5rem 0.8rem;
+    text-align: right;
+    font-weight: 500;
+    letter-spacing: 0.05em;
+  }
+  .fib-table td {
+    padding: 0.4rem 0.8rem;
+    border-bottom: 1px solid var(--ligne);
+    text-align: right;
+    color: var(--encre);
+  }
+  .fib-table tr:nth-child(even) td { background: rgba(201,168,76,0.06); }
+  .fib-table .highlight { color: var(--or-deep); font-weight: 600; }
+
+  /* ── QUESTIONS JURY ── */
+  .question-item {
+    border: 1px solid var(--ligne);
+    border-radius: 3px;
+    margin: 0.8rem 0;
+    overflow: hidden;
+  }
+  .question-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    padding: 1rem 1.2rem;
+    cursor: pointer;
+    background: var(--parchemin);
+    gap: 1rem;
+    transition: background .15s;
+  }
+  .question-header:hover { background: #EDE7D5; }
+  .question-header.open { background: var(--encre); color: var(--ivoire); }
+  .question-header.open .q-tag { border-color: var(--or); color: var(--or); }
+  .q-tag {
+    flex-shrink: 0;
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    border: 1px solid var(--gris);
+    border-radius: 2px;
+    padding: 0.2rem 0.5rem;
+    color: var(--gris);
+    white-space: nowrap;
+    align-self: flex-start;
+    margin-top: 0.1rem;
+  }
+  .q-tag.maths { border-color: var(--or-deep); color: var(--or-deep); }
+  .q-tag.autre { border-color: var(--bleu-lim); color: var(--bleu-lim); }
+  .question-header.open .q-tag.maths { border-color: var(--or-pale); color: var(--or-pale); }
+  .question-header.open .q-tag.autre { border-color: #9BB0C8; color: #9BB0C8; }
+  .q-chevron {
+    flex-shrink: 0;
+    font-size: 0.9rem;
+    color: var(--gris);
+    transition: transform .2s;
+    align-self: flex-start;
+    margin-top: 0.1rem;
+  }
+  .question-header.open .q-chevron { transform: rotate(180deg); color: var(--or); }
+  .question-text { flex: 1; font-style: italic; }
+  .question-body {
+    display: none;
+    padding: 1.2rem 1.5rem;
+    background: white;
+    border-top: 1px solid var(--ligne);
+  }
+  .question-body.open { display: block; }
+
+  /* ── PROGRESS BAR ── */
+  .chrono-bar {
+    display: flex;
+    gap: 0;
+    border-radius: 3px;
+    overflow: hidden;
+    height: 0.5rem;
+    margin: 0.8rem 0 1.5rem;
+  }
+  .chrono-seg { height: 100%; }
+
+  /* ── ORAL TIMER ── */
+  .timer-section {
+    background: var(--encre);
+    border-radius: 6px;
+    padding: 2rem;
+    text-align: center;
+    margin: 1.5rem 0;
+  }
+  .timer-display {
+    font-family: 'Cinzel', serif;
+    font-size: 3.5rem;
+    color: var(--or);
+    letter-spacing: 0.1em;
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+  .timer-phase {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: #888;
+    margin-bottom: 1.5rem;
+  }
+  .timer-progress {
+    height: 3px;
+    background: #333;
+    border-radius: 2px;
+    margin: 0 auto 1.5rem;
+    max-width: 300px;
+    overflow: hidden;
+  }
+  .timer-bar { height: 100%; background: var(--or); transition: width .5s linear, background .5s; width: 0%; }
+  .btn-row { display: flex; gap: 0.8rem; justify-content: center; flex-wrap: wrap; }
+  .btn {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.72rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 1px solid;
+    border-radius: 2px;
+    padding: 0.55rem 1.2rem;
+    cursor: pointer;
+    transition: background .15s, color .15s;
+  }
+  .btn-gold { border-color: var(--or); color: var(--or); background: transparent; }
+  .btn-gold:hover { background: var(--or); color: var(--encre); }
+  .btn-light { border-color: #555; color: #888; background: transparent; }
+  .btn-light:hover { border-color: #888; color: #bbb; }
+  .phase-list {
+    display: flex;
+    gap: 0.4rem;
+    justify-content: center;
+    margin-top: 1.2rem;
+    flex-wrap: wrap;
+  }
+  .phase-pill {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.08em;
+    padding: 0.25rem 0.7rem;
+    border-radius: 20px;
+    border: 1px solid #444;
+    color: #666;
+  }
+  .phase-pill.active { border-color: var(--or); color: var(--or); background: rgba(201,168,76,0.1); }
+  .phase-pill.done { border-color: #444; color: #555; background: rgba(255,255,255,0.04); text-decoration: line-through; }
+
+  /* ── SECTION PROGRAMME ── */
+  .prog-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1rem;
+    margin: 1rem 0;
+  }
+  .prog-card {
+    border: 1px solid var(--ligne);
+    border-radius: 3px;
+    padding: 1rem 1.2rem;
+    background: var(--parchemin);
+  }
+  .prog-card .niveau {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.62rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--or);
+    margin-bottom: 0.4rem;
+    font-weight: 500;
+  }
+  .prog-card h4 {
+    font-family: 'EB Garamond', serif;
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 0.4rem;
+  }
+  .prog-card p { font-size: 0.85rem; color: var(--gris); margin: 0; }
+
+  /* ── LINKS BETWEEN LEVELS ── */
+  .thread {
+    display: flex;
+    align-items: flex-start;
+    gap: 0;
+    margin: 2rem 0;
+    flex-wrap: wrap;
+  }
+  .thread-node {
+    flex: 1;
+    min-width: 160px;
+    background: var(--parchemin);
+    border: 1px solid var(--ligne);
+    border-radius: 3px;
+    padding: 0.9rem 1rem;
+    position: relative;
+  }
+  .thread-arrow {
+    display: flex;
+    align-items: center;
+    padding: 0 0.3rem;
+    color: var(--or);
+    font-size: 1.2rem;
+    flex-shrink: 0;
+    align-self: center;
+  }
+  .thread-node .n-label {
+    font-family: 'Inter', sans-serif;
+    font-size: 0.6rem;
+    text-transform: uppercase;
+    letter-spacing: 0.15em;
+    color: var(--or);
+    margin-bottom: 0.3rem;
+  }
+  .thread-node p { font-size: 0.85rem; margin: 0; color: var(--encre); }
+
+  /* ── CHECKLIST ── */
+  .checklist { list-style: none; padding: 0; }
+  .checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.7rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.92rem;
+  }
+  .checklist li::before {
+    content: '◇';
+    color: var(--or);
+    flex-shrink: 0;
+    margin-top: 0.05rem;
+  }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    header h1 { font-size: 1.3rem; }
+    .timer-display { font-size: 2.5rem; }
+    .thread { flex-direction: column; }
+    .thread-arrow { transform: rotate(90deg); align-self: flex-start; margin-left: 1rem; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="phi-badge">φ</div>
+  <div class="pre-title">Grand Oral — Terminale Spécialité Mathématiques</div>
+  <h1>L'art, la beauté et les <em>mathématiques</em></h1>
+  <p class="sub">Préparation personnalisée pour Zeineb &nbsp;·&nbsp; Nombre d'or · Suite de Fibonacci · Limites</p>
+</header>
+
+<nav class="tabs" id="mainTabs">
+  <button class="active" onclick="showTab('expose',this)">① Exposé</button>
+  <button onclick="showTab('programme',this)">② Programme</button>
+  <button onclick="showTab('demos',this)">③ Démonstrations</button>
+  <button onclick="showTab('visuel',this)">④ Visualisations</button>
+  <button onclick="showTab('jury',this)">⑤ Questions jury</button>
+  <button onclick="showTab('timer',this)">⑥ Minuteur</button>
+</nav>
+
+<!-- ═══════════════════════════════════════════════════
+     ONGLET 1 — EXPOSÉ
+════════════════════════════════════════════════════ -->
+<div class="tab-content active" id="tab-expose">
+<div class="container">
+
+  <h2>Plan de l'exposé (≈ 5 minutes)</h2>
+
+  <div class="card">
+    <div class="card-label">Contexte réglementaire</div>
+    Le Grand Oral dure <strong>20 minutes</strong> : 5 min d'exposé seul·e + 10 min d'échange avec le jury + 5 min sur le projet d'orientation. Le jury est composé de <strong>deux professeurs</strong>, dont l'un n'est pas nécessairement mathématicien.
+  </div>
+
+  <h3>Accroche recommandée (30 s)</h3>
+  <div class="card">
+    <div class="card-label">Suggestion d'ouverture</div>
+    <p>Commencer par une image ou une question rhétorique — par exemple : <em>« Pourquoi la facade du Parthénon, une coquille de nautile et un tournesol semblent-ils tous obéir à la même loi secrète ? »</em> Puis annoncer clairement la question : <strong>« En quoi le nombre d'or est-il un pont entre l'art, la beauté et les mathématiques ? »</strong></p>
+  </div>
+
+  <div class="timeline">
+
+    <div class="tl-item">
+      <div class="tl-dot">I</div>
+      <div class="tl-body">
+        <div class="tl-time">0 min 30 → 1 min 30 &nbsp;|&nbsp; Partie 1</div>
+        <h3>Le nombre d'or : une définition mathématique</h3>
+        <p>Définir $\varphi$ comme solution positive de $x^2 = x + 1$, soit $\varphi = \dfrac{1+\sqrt{5}}{2} \approx 1{,}618$. Rappeler qu'il est <strong>irrationnel</strong> (notion vue en seconde). Mentionner la <em>proportion divine</em> de Pacioli (1509) et Léonard de Vinci.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot green">II</div>
+      <div class="tl-body">
+        <div class="tl-time">1 min 30 → 3 min &nbsp;|&nbsp; Partie 2</div>
+        <h3>La suite de Fibonacci : un lien algébrique</h3>
+        <p>Rappeler la suite $(F_n)$ définie par $F_0=0,\ F_1=1,\ F_{n+2}=F_n+F_{n+1}$ (notion de suite vue en première). Annoncer que le quotient $\dfrac{F_{n+1}}{F_n}$ converge vers $\varphi$ — c'est le grand résultat de la présentation, qui mobilise la <strong>notion de limite</strong> (terminale).</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot blue">III</div>
+      <div class="tl-body">
+        <div class="tl-time">3 min → 4 min 30 &nbsp;|&nbsp; Partie 3</div>
+        <h3>Démonstration de la limite</h3>
+        <p>Poser $r_n = F_{n+1}/F_n$. Admettre que $(r_n)$ converge vers une limite $\ell$. Par passage à la limite dans $r_{n+1} = 1 + 1/r_n$, on obtient $\ell = 1 + 1/\ell$, soit $\ell^2 = \ell + 1$, donc $\ell = \varphi$. Écrire cette démonstration au tableau.</p>
+      </div>
+    </div>
+
+    <div class="tl-item">
+      <div class="tl-dot">IV</div>
+      <div class="tl-body">
+        <div class="tl-time">4 min 30 → 5 min &nbsp;|&nbsp; Conclusion</div>
+        <h3>Ouverture artistique et scientifique</h3>
+        <p>Spirale logarithmique, phyllotaxie des tournesols, Modulor de Le Corbusier, musique (Debussy, Bartók). Conclure sur l'idée que les mathématiques <em>révèlent</em> une harmonie présente dans la nature et que les artistes l'ont intuitivement exploitée.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <h2>Ce qu'il faut absolument savoir par cœur</h2>
+  <ul class="checklist">
+    <li>La définition algébrique de $\varphi$ : solution de $x^2 - x - 1 = 0$</li>
+    <li>La valeur numérique $\varphi = \frac{1+\sqrt5}{2} \approx 1{,}618$</li>
+    <li>La récurrence de Fibonacci et ses premiers termes : 0, 1, 1, 2, 3, 5, 8, 13, 21, 34, 55…</li>
+    <li>La démonstration de la limite (cf. onglet Démonstrations)</li>
+    <li>Au moins deux exemples artistiques concrets (Parthénon, tournesol, Modulor…)</li>
+    <li>Le fait que $\varphi$ est irrationnel et pourquoi cela est remarquable</li>
+  </ul>
+
+  <h2>Lien avec le projet d'orientation (5 min)</h2>
+  <div class="card green">
+    <div class="card-label">Phase 3 de l'épreuve</div>
+    <p>Préparer une réponse à la question <em>« En quoi ce sujet éclaire-t-il votre projet ? »</em> Exemples selon l'orientation envisagée :</p>
+    <ul class="checklist" style="margin-top:0.5rem;">
+      <li><strong>Architecture / design :</strong> le nombre d'or comme outil de proportion dans la conception de bâtiments et d'objets.</li>
+      <li><strong>Médecine / biologie :</strong> phyllotaxie, croissance des plantes, spirale de l'oreille interne.</li>
+      <li><strong>Mathématiques pures / CPGE :</strong> prolonger vers les fractions continues, les équations de récurrence.</li>
+      <li><strong>Musique :</strong> structures rythmiques inspirées de Fibonacci chez Bartók.</li>
+      <li><strong>Informatique :</strong> algorithmes de recherche basés sur Fibonacci, codage de Zeckendorf.</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ONGLET 2 — PROGRAMME
+════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-programme">
+<div class="container">
+
+  <h2>Ancrage dans les programmes officiels</h2>
+  <p>Voici comment chaque notion du sujet s'articule avec les programmes Éduscol de Seconde, Première et Terminale spécialité mathématiques.</p>
+
+  <div class="thread">
+    <div class="thread-node">
+      <div class="n-label">Seconde</div>
+      <p><strong>Nombres irrationnels</strong><br>$\sqrt{2}$, puis $\sqrt{5}$ — les élèves apprennent qu'il existe des réels non rationnels. Fondement pour montrer que $\varphi \notin \mathbb{Q}$.</p>
+    </div>
+    <div class="thread-arrow">→</div>
+    <div class="thread-node">
+      <div class="n-label">Première</div>
+      <p><strong>Suites numériques</strong><br>Suites définies par récurrence. La suite de Fibonacci $(F_n)$ est l'exemple emblématique d'une suite récurrente d'ordre 2.</p>
+    </div>
+    <div class="thread-arrow">→</div>
+    <div class="thread-node">
+      <div class="n-label">Terminale</div>
+      <p><strong>Limites de suites</strong><br>Convergence, théorèmes de passage à la limite. La limite de $F_{n+1}/F_n$ est $\varphi$ — synthèse des trois années.</p>
+    </div>
+  </div>
+
+  <div class="prog-grid">
+    <div class="prog-card">
+      <div class="niveau">Seconde — Nombres et calculs</div>
+      <h4>Ensemble des réels, irrationnels</h4>
+      <p>Introduction de $\mathbb{R}$ et des nombres irrationnels. Preuve que $\sqrt{2}\notin\mathbb{Q}$. Les élèves peuvent s'en inspirer pour prouver $\varphi\notin\mathbb{Q}$.</p>
+    </div>
+    <div class="prog-card">
+      <div class="niveau">Première — Algèbre</div>
+      <h4>Suites numériques</h4>
+      <p>Suites définies par une formule explicite ou une relation de récurrence. Raisonnement par récurrence. Monotonie.</p>
+    </div>
+    <div class="prog-card">
+      <div class="niveau">Terminale — Analyse</div>
+      <h4>Limites de suites et de fonctions</h4>
+      <p>Définition de la limite, théorèmes (unicité, opérations, comparaison). Passage à la limite dans une relation de récurrence.</p>
+    </div>
+    <div class="prog-card">
+      <div class="niveau">Terminale — Algèbre</div>
+      <h4>Polynômes du second degré</h4>
+      <p>Résolution de $x^2 = x+1$ : discriminant $\Delta = 5$, racines $\frac{1\pm\sqrt5}{2}$. Le nombre d'or est la racine positive.</p>
+    </div>
+  </div>
+
+  <h2>Compétences travaillées</h2>
+  <div class="card">
+    <div class="card-label">Référentiel de compétences mathématiques</div>
+    <ul class="checklist" style="margin-top:0.2rem;">
+      <li><strong>Chercher &amp; modéliser :</strong> trouver l'équation que $\varphi$ satisfait à partir d'une propriété géométrique.</li>
+      <li><strong>Raisonner &amp; démontrer :</strong> preuve de la convergence de $F_{n+1}/F_n$ vers $\varphi$.</li>
+      <li><strong>Représenter :</strong> spirale de Fibonacci sur papier quadrillé, rectangle d'or.</li>
+      <li><strong>Calculer :</strong> vérification numérique sur les premiers termes de la suite des quotients.</li>
+      <li><strong>Communiquer à l'oral :</strong> l'objet même de l'épreuve.</li>
+    </ul>
+  </div>
+
+  <h2>Ce que le jury vérifiera</h2>
+  <p>Le professeur de mathématiques s'assurera que vous maîtrisez les fondements : définition rigoureuse, démonstration, statut de chaque énoncé (définition / propriété / théorème). Le professeur d'une autre matière s'intéressera à la dimension culturelle, artistique et à la clarté de la communication.</p>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ONGLET 3 — DÉMONSTRATIONS
+════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-demos">
+<div class="container">
+
+  <h2>Démonstration 1 — Définition algébrique du nombre d'or</h2>
+
+  <div class="card">
+    <div class="card-label">Point de départ géométrique</div>
+    <p>Un segment $[AB]$ est dit <em>coupé en proportion dorée</em> en $C$ si $\dfrac{AB}{AC} = \dfrac{AC}{CB}$. En posant $AC = 1$ et $CB = x$, on cherche $x$ tel que $\dfrac{1+x}{1} = \dfrac{1}{x}$, i.e. $x(1+x)=1$, soit $x^2+x-1=0$.</p>
+  </div>
+
+  <div class="formula-box">$$\varphi = \frac{1+\sqrt{5}}{2} \approx 1{,}6180339887\ldots$$</div>
+
+  <h3>Preuve que $\varphi$ est irrationnel</h3>
+  <div class="card">
+    <div class="card-label">Raisonnement par l'absurde (niveau seconde/première)</div>
+    <p>Supposons $\varphi = p/q$ avec $p,q \in \mathbb{Z}$, $q\neq 0$. Alors $\varphi^2 = \varphi + 1$ donne $\dfrac{p^2}{q^2} = \dfrac{p}{q}+1 = \dfrac{p+q}{q}$, soit $p^2 = q(p+q)$. Or $\varphi = \dfrac{1+\sqrt5}{2}$ et $\sqrt5$ est irrationnel (preuve analogue à $\sqrt2$). Donc $\varphi\notin\mathbb{Q}$. $\square$</p>
+  </div>
+
+  <h2>Démonstration 2 — Limite de $F_{n+1}/F_n$</h2>
+
+  <div class="card green">
+    <div class="card-label">Théorème central de l'exposé</div>
+    <p>La suite $(r_n)_{n\geq 1}$ définie par $r_n = \dfrac{F_{n+1}}{F_n}$ converge vers $\varphi$.</p>
+  </div>
+
+  <h3>Étape 1 — Relation de récurrence sur $(r_n)$</h3>
+  <p>Par définition de Fibonacci : $F_{n+2} = F_{n+1} + F_n$, d'où en divisant par $F_{n+1}$ :</p>
+  <div class="formula-box">$$r_{n+1} = \frac{F_{n+2}}{F_{n+1}} = 1 + \frac{F_n}{F_{n+1}} = 1 + \frac{1}{r_n}$$</div>
+
+  <h3>Étape 2 — Passage à la limite (niveau terminale)</h3>
+  <div class="card blue">
+    <div class="card-label">Argument clé</div>
+    <p>On admet (ou on démontre par des moyens plus avancés) que $(r_n)$ est convergente. Notons $\ell = \lim_{n\to+\infty} r_n$. La relation $r_{n+1} = 1 + 1/r_n$ donne, par passage à la limite :</p>
+    <div style="text-align:center; margin:0.8rem 0;">$$\ell = 1 + \frac{1}{\ell}$$</div>
+    <p>soit $\ell^2 = \ell + 1$. Les solutions sont $\dfrac{1\pm\sqrt5}{2}$. Comme $r_n > 0$ pour tout $n$, on a $\ell \geq 0$, donc $\ell = \dfrac{1+\sqrt5}{2} = \varphi$. $\square$</p>
+  </div>
+
+  <h3>Vérification numérique</h3>
+  <div id="fibTable"></div>
+
+  <h2>Propriété remarquable — La fraction continue de $\varphi$</h2>
+  <p>Une jolie façon de comprendre pourquoi $\varphi$ est lié à Fibonacci : en développant récursivement $\ell = 1 + 1/\ell$, on obtient la fraction continue infinie :</p>
+  <div class="formula-box">$$\varphi = 1 + \cfrac{1}{1+\cfrac{1}{1+\cfrac{1}{1+\cdots}}}$$</div>
+  <p style="font-size:0.9rem; color:var(--gris);">Les réduites de cette fraction continue sont exactement les quotients $F_{n+1}/F_n$.</p>
+
+  <h2>Identité de Cassini (bonus)</h2>
+  <p>Pour tout $n \geq 1$ : $F_{n-1}F_{n+1} - F_n^2 = (-1)^n$. Cette identité peut être prouvée par récurrence et montre une structure algébrique cachée dans Fibonacci — elle est à la base de la spirale.</p>
+  <div class="formula-box">$$F_{n-1}F_{n+1} - F_n^2 = (-1)^n$$</div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ONGLET 4 — VISUALISATIONS
+════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-visuel">
+<div class="container">
+
+  <h2>Visualisations interactives</h2>
+
+  <h3>Rectangle d'or et spirale de Fibonacci</h3>
+  <div class="vis-wrapper">
+    <iframe src="golden-spiral.html" width="100%" height="520" style="border:none;border-radius:4px;" loading="lazy"></iframe>
+    <div class="vis-caption">Construction GeoGebra de la spirale dorée — rectangles emboîtés et arcs de cercle.</div>
+  </div>
+
+  <h3>Convergence du quotient $F_{n+1}/F_n$ vers $\varphi$</h3>
+  <div class="vis-wrapper">
+    <canvas id="convCanvas" width="760" height="300"></canvas>
+    <div class="vis-caption">La ligne dorée est $\varphi \approx 1{,}618$. Les points bleus sont les quotients successifs, qui oscillent en convergeant.</div>
+  </div>
+
+  <h3>La suite de Fibonacci dans la nature</h3>
+  <div class="vis-wrapper">
+    <canvas id="sunflowerCanvas" width="380" height="380"></canvas>
+    <div class="vis-caption">Distribution de 233 graines selon l'angle d'or $\frac{2\pi}{\varphi^2} \approx 137{,}5°$ — exactement la disposition des graines d'un tournesol. Les spirales visibles sont en nombre de Fibonacci.</div>
+  </div>
+
+  <h3>Le rectangle d'or dans l'art</h3>
+  <div class="card">
+    <div class="card-label">Exemples à mentionner à l'oral</div>
+    <ul class="checklist">
+      <li><strong>Architecture grecque :</strong> la façade du Parthénon (447 av. J.-C.) s'inscrit approximativement dans un rectangle d'or.</li>
+      <li><strong>Peinture de la Renaissance :</strong> Léonard de Vinci illustre le <em>De Divina Proportione</em> de Luca Pacioli (1509).</li>
+      <li><strong>Architecture moderne :</strong> Le Corbusier crée le <em>Modulor</em> (1948), système de proportions basé sur $\varphi$ et la taille humaine.</li>
+      <li><strong>Musique :</strong> Béla Bartók structure la <em>Musique pour cordes, percussion et célesta</em> selon les nombres de Fibonacci.</li>
+      <li><strong>Nature :</strong> phyllotaxie des tournesols (34/55 spirales), pommes de pin, coquilles de nautile.</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ONGLET 5 — QUESTIONS JURY
+════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-jury">
+<div class="container">
+
+  <h2>Questions potentielles du jury</h2>
+  <p>Cliquer sur une question pour révéler une réponse conseillée. Les étiquettes indiquent quel professeur est le plus susceptible de poser la question.</p>
+
+  <div id="questions"></div>
+
+</div>
+</div>
+
+<!-- ═══════════════════════════════════════════════════
+     ONGLET 6 — MINUTEUR
+════════════════════════════════════════════════════ -->
+<div class="tab-content" id="tab-timer">
+<div class="container">
+
+  <h2>Minuteur d'entraînement</h2>
+  <p>Simulez les conditions réelles du Grand Oral. Le minuteur est divisé en trois phases.</p>
+
+  <div class="timer-section">
+    <div class="timer-display" id="timerDisplay">05:00</div>
+    <div class="timer-phase" id="timerPhase">Exposé — parlez seul·e</div>
+    <div class="timer-progress"><div class="timer-bar" id="timerBar"></div></div>
+    <div class="btn-row">
+      <button class="btn btn-gold" onclick="timerStart()">▶ Démarrer</button>
+      <button class="btn btn-light" onclick="timerPause()">⏸ Pause</button>
+      <button class="btn btn-light" onclick="timerReset()">↺ Réinitialiser</button>
+    </div>
+    <div class="phase-list" id="phaseList">
+      <span class="phase-pill active" id="pill0">① Exposé · 5 min</span>
+      <span class="phase-pill" id="pill1">② Échange jury · 10 min</span>
+      <span class="phase-pill" id="pill2">③ Orientation · 5 min</span>
+    </div>
+  </div>
+
+  <h3>Conseils pour les entraînements</h3>
+  <ul class="checklist">
+    <li>Entraînez-vous debout, dans une pièce où vous avez accès à un tableau ou un support d'écriture.</li>
+    <li>Enregistrez-vous en vidéo : le regard, la gestuelle et le débit sont aussi importants que le contenu.</li>
+    <li>Faites des runs sans relire vos notes entre les deux : l'objectif est que la structure soit mémorisée.</li>
+    <li>Faites répondre vos questions de jury à un proche : sa surprise sur certaines réponses est révélatrice.</li>
+    <li>Chronométrez séparément les trois phases — souvent la phase 3 est bâclée faute de préparation.</li>
+  </ul>
+
+  <h3>Barème indicatif</h3>
+  <div class="card">
+    <div class="card-label">20 points au total</div>
+    <ul class="checklist" style="margin-top:0.3rem;">
+      <li><strong>Qualité orale</strong> (clarté, débit, gestuelle, regard) — environ 5 pts</li>
+      <li><strong>Maîtrise du contenu mathématique</strong> (précision, rigueur, capacité à démontrer) — environ 7 pts</li>
+      <li><strong>Richesse de la mise en perspective</strong> (art, culture, histoire des maths) — environ 4 pts</li>
+      <li><strong>Cohérence avec le projet d'orientation</strong> (phase 3) — environ 4 pts</li>
+    </ul>
+  </div>
+
+</div>
+</div>
+
+<script>
+/* ── TABS ── */
+function showTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('nav.tabs button').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+  if (id === 'visuel') { setTimeout(drawAll, 100); }
+  if (id === 'demos') { buildFibTable(); }
+}
+
+/* ── FIBONACCI TABLE ── */
+function buildFibTable() {
+  const fib = [0,1];
+  for(let i=2;i<20;i++) fib.push(fib[i-1]+fib[i-2]);
+  const phi = (1+Math.sqrt(5))/2;
+  let html = '<table class="fib-table"><thead><tr><th>n</th><th>Fₙ</th><th>Fₙ₊₁</th><th>Fₙ₊₁ / Fₙ</th><th>Écart à φ</th></tr></thead><tbody>';
+  for(let i=1;i<18;i++){
+    const r = fib[i+1]/fib[i];
+    const err = Math.abs(r-phi);
+    const hi = i>=10 ? ' class="highlight"' : '';
+    html += `<tr><td${hi}>${i}</td><td${hi}>${fib[i]}</td><td${hi}>${fib[i+1]}</td><td${hi}>${r.toFixed(9)}</td><td${hi}>${err.toFixed(9)}</td></tr>`;
+  }
+  html += '</tbody></table>';
+  document.getElementById('fibTable').innerHTML = html;
+  if(window.MathJax) MathJax.typesetPromise([document.getElementById('fibTable')]);
+}
+
+/* ── SPIRAL CANVAS ── */
+function drawSpiral(canvas) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#F7F2E8';
+  ctx.fillRect(0,0,W,H);
+
+  const colors = ['#C9A84C','#8B6914','#4A7C6F','#3D5A80','#A06030','#6B8E5A','#7B5EA7'];
+  const fib = [1,1,2,3,5,8,13,21,34,55,89];
+  const scale = Math.min(W,H*2) / (fib[8]+fib[9]) * 0.95;
+
+  let x = W/2 - (fib[8]+fib[7])*scale/2;
+  let y = H/2 - fib[8]*scale/2;
+  const rects = [];
+
+  // Place rectangles in spiral order
+  let cx = x, cy = y;
+  let dirs = [[1,0],[0,1],[-1,0],[0,-1]];
+  let di = 0;
+  for(let i=fib.length-1;i>=2;i--){
+    const s = fib[i]*scale;
+    const prev = fib[i-1]*scale;
+    const d = dirs[di%4];
+    rects.push({x:cx, y:cy, s, fi:i, d});
+    if(di%4===0){ cx+=s; }
+    else if(di%4===1){ cy+=s; cx-=prev; }
+    else if(di%4===2){ cx-=s; cy-=prev; }
+    else { cy-=s; cx+=prev; }
+    di++;
+  }
+
+  // Draw rectangles
+  ctx.lineWidth = 1;
+  rects.forEach((r,i)=>{
+    ctx.strokeStyle = colors[i%colors.length];
+    ctx.strokeRect(r.x, r.y, r.s, r.s);
+    ctx.fillStyle = colors[i%colors.length]+'18';
+    ctx.fillRect(r.x, r.y, r.s, r.s);
+  });
+
+  // Draw arcs
+  ctx.lineWidth = 2;
+  const arcDirs = [
+    (r)=>({sx:r.x,sy:r.y+r.s, ex:r.x+r.s,ey:r.y, cx2:r.x,cy2:r.y}),
+    (r)=>({sx:r.x,sy:r.y, ex:r.x+r.s,ey:r.y+r.s, cx2:r.x+r.s,cy2:r.y}),
+    (r)=>({sx:r.x+r.s,sy:r.y, ex:r.x,ey:r.y+r.s, cx2:r.x+r.s,cy2:r.y+r.s}),
+    (r)=>({sx:r.x+r.s,sy:r.y+r.s, ex:r.x,ey:r.y, cx2:r.x,cy2:r.y+r.s}),
+  ];
+  const angles = [[Math.PI/2,Math.PI],[Math.PI,3*Math.PI/2],[3*Math.PI/2,2*Math.PI],[0,Math.PI/2]];
+
+  rects.forEach((r,i)=>{
+    const ai = i%4;
+    const fn = arcDirs[ai](r);
+    ctx.strokeStyle = colors[i%colors.length];
+    ctx.beginPath();
+    ctx.arc(fn.cx2, fn.cy2, r.s, angles[ai][0], angles[ai][1]);
+    ctx.stroke();
+  });
+
+  // Label phi
+  ctx.fillStyle = '#8B6914';
+  ctx.font = 'italic 13px EB Garamond, serif';
+  ctx.fillText('φ = (1+√5)/2 ≈ 1,618', 10, H-10);
+}
+
+function drawConvergence(canvas) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#F7F2E8';
+  ctx.fillRect(0,0,W,H);
+
+  const phi = (1+Math.sqrt(5))/2;
+  const fib = [0,1];
+  for(let i=2;i<20;i++) fib.push(fib[i-1]+fib[i-2]);
+  const ratios = [];
+  for(let i=1;i<18;i++) ratios.push(fib[i+1]/fib[i]);
+
+  const pad = {t:20,r:20,b:30,l:50};
+  const pw = W-pad.l-pad.r, ph = H-pad.t-pad.b;
+  const ymin = 1.0, ymax = 2.2;
+  const toX = i => pad.l + (i/(ratios.length-1))*pw;
+  const toY = v => pad.t + ph - ((v-ymin)/(ymax-ymin))*ph;
+
+  // Grid
+  ctx.strokeStyle = '#DDD0B0'; ctx.lineWidth = 1;
+  [1.2,1.4,1.6,1.8,2.0].forEach(v=>{
+    ctx.beginPath(); ctx.moveTo(pad.l,toY(v)); ctx.lineTo(pad.l+pw,toY(v)); ctx.stroke();
+    ctx.fillStyle='#888'; ctx.font='11px Inter,sans-serif';
+    ctx.fillText(v.toFixed(1), 5, toY(v)+4);
+  });
+
+  // Phi line
+  ctx.strokeStyle = '#C9A84C'; ctx.lineWidth = 2; ctx.setLineDash([6,3]);
+  ctx.beginPath(); ctx.moveTo(pad.l,toY(phi)); ctx.lineTo(pad.l+pw,toY(phi)); ctx.stroke();
+  ctx.setLineDash([]);
+  ctx.fillStyle='#8B6914'; ctx.font='bold 12px Inter,sans-serif';
+  ctx.fillText('φ ≈ '+phi.toFixed(4), pad.l+pw-70, toY(phi)-6);
+
+  // Connecting lines
+  ctx.strokeStyle = '#3D5A80'; ctx.lineWidth = 1.5;
+  ctx.beginPath();
+  ratios.forEach((r,i)=>{ i===0?ctx.moveTo(toX(i),toY(r)):ctx.lineTo(toX(i),toY(r)); });
+  ctx.stroke();
+
+  // Points
+  ratios.forEach((r,i)=>{
+    ctx.fillStyle = '#3D5A80';
+    ctx.beginPath(); ctx.arc(toX(i),toY(r),4,0,Math.PI*2); ctx.fill();
+    if(i<5 || i>=15){
+      ctx.fillStyle='#555'; ctx.font='10px Inter,sans-serif';
+      ctx.fillText('r₍'+('₁₂₃₄₅₆₇₈₉'[i]||i)+'₎', toX(i)-6, toY(r)+(r>phi?14:-6));
+    }
+  });
+
+  // Axes labels
+  ctx.fillStyle='#555'; ctx.font='11px Inter,sans-serif';
+  ctx.fillText('n', pad.l+pw+5, H-pad.b+4);
+}
+
+function drawSunflower(canvas) {
+  const ctx = canvas.getContext('2d');
+  const W = canvas.width, H = canvas.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle = '#F7F2E8';
+  ctx.fillRect(0,0,W,H);
+  const cx = W/2, cy = H/2, n = 233;
+  const phi = (1+Math.sqrt(5))/2;
+  const golden_angle = 2*Math.PI/(phi*phi);
+  const maxR = Math.min(cx,cy)*0.92;
+  for(let i=0;i<n;i++){
+    const r = maxR * Math.sqrt(i/n);
+    const a = i*golden_angle;
+    const x = cx + r*Math.cos(a), y = cy + r*Math.sin(a);
+    const size = 2.5 + 3*Math.sqrt(i/n);
+    const hue = (i*5)%360;
+    ctx.fillStyle = `hsl(${40+i*0.3},70%,45%)`;
+    ctx.beginPath();
+    ctx.arc(x,y,size*0.7,0,Math.PI*2);
+    ctx.fill();
+  }
+  ctx.fillStyle='#8B6914'; ctx.font='italic 12px EB Garamond,serif';
+  ctx.fillText('Angle d\'or ≈ 137,5° — 233 graines', 10, H-10);
+}
+
+function drawAll(){
+  const c = document.getElementById('convCanvas');
+  const f = document.getElementById('sunflowerCanvas');
+  if(c&&f){ drawConvergence(c); drawSunflower(f); }
+}
+
+/* ── QUESTIONS JURY ── */
+const QUESTIONS = [
+  {
+    tag:'maths', prof:'Professeur de mathématiques',
+    q:'Pouvez-vous me donner la définition rigoureuse de la limite d\'une suite ?',
+    r:'La suite $(u_n)$ converge vers $\\ell$ si pour tout $\\varepsilon > 0$, il existe un rang $N$ tel que pour tout $n \\geq N$, $|u_n - \\ell| < \\varepsilon$. Autrement dit, les termes de la suite finissent par rester arbitrairement proches de $\\ell$. Dans notre cas, $|r_n - \\varphi|$ tend vers $0$, ce que la table numérique illustre bien.'
+  },
+  {
+    tag:'maths', prof:'Professeur de mathématiques',
+    q:'Comment prouvez-vous que la suite $(r_n)$ converge — vous l\'avez admis, mais pouvez-vous esquisser une preuve ?',
+    r:'On peut montrer que $(r_n)$ est bien définie (aucun terme nul), puis qu\'elle est bornée (entre 1 et 2 par récurrence) et que la sous-suite des termes pairs est croissante et la sous-suite des termes impairs est décroissante — les deux convergeant vers la même limite. Une autre approche plus avancée utilise le fait que $r_n - \\varphi = O(\\varphi^{-2n})$.'
+  },
+  {
+    tag:'maths', prof:'Professeur de mathématiques',
+    q:'Pourquoi l\'équation $\\ell^2 = \\ell + 1$ a-t-elle deux solutions, et comment choisissez-vous la bonne ?',
+    r:'Le discriminant est $\\Delta = 1 + 4 = 5$, donc les solutions sont $\\frac{1\\pm\\sqrt5}{2}$. La solution négative est $\\frac{1-\\sqrt5}{2} \\approx -0{,}618$. Or $r_n = F_{n+1}/F_n > 0$ pour tout $n \\geq 1$ (les termes de Fibonacci sont positifs), donc la limite, si elle existe, est positive. On conclut $\\ell = \\frac{1+\\sqrt5}{2} = \\varphi$.'
+  },
+  {
+    tag:'maths', prof:'Professeur de mathématiques',
+    q:'$\\varphi$ vérifie $\\varphi^2 = \\varphi + 1$. Peut-on calculer $\\varphi^3$, $\\varphi^4$ en fonction de $\\varphi$ ?',
+    r:'Oui, par multiplication successive : $\\varphi^3 = \\varphi \\cdot \\varphi^2 = \\varphi(\\varphi+1) = \\varphi^2+\\varphi = (\\varphi+1)+\\varphi = 2\\varphi+1$. De manière générale, $\\varphi^n = F_n \\varphi + F_{n-1}$ — les puissances de $\\varphi$ s\'expriment toutes avec les nombres de Fibonacci !'
+  },
+  {
+    tag:'maths', prof:'Professeur de mathématiques',
+    q:'Qu\'est-ce qu\'une fraction continue et quel rapport avec $\\varphi$ ?',
+    r:'Une fraction continue est une expression de la forme $a_0 + 1/(a_1 + 1/(a_2 + \\cdots))$. Pour $\\varphi$, tous les $a_i$ valent $1$, c\'est la fraction continue la plus simple possible. Les réduites (troncatures) de cette fraction continue sont exactement les quotients $F_{n+1}/F_n$ : voilà pourquoi $\\varphi$ est intimement lié à Fibonacci et pourquoi il est "le plus irrationnel des irrationnels" — le plus difficile à approcher par des fractions.'
+  },
+  {
+    tag:'autre', prof:'Professeur d\'une autre discipline',
+    q:'Concrètement, où voit-on le nombre d\'or dans l\'art et l\'architecture ?',
+    r:'L\'exemple le plus célèbre est la façade du Parthénon à Athènes (447 av. J.-C.), dont les proportions largueur/hauteur sont proches de $\\varphi$. Léonard de Vinci a illustré le traité <em>De Divina Proportione</em> de Luca Pacioli (1509). Plus récemment, l\'architecte Le Corbusier a créé le <em>Modulor</em> (1948), un système de proportions architecturales basé sur $\\varphi$ et calé sur la taille humaine. En peinture, certains tableaux de Salvador Dalí utilisent consciemment ce rapport.'
+  },
+  {
+    tag:'autre', prof:'Professeur d\'une autre discipline',
+    q:'Est-ce que le nombre d\'or est "vraiment" dans la nature ou est-ce qu\'on le projette ?',
+    r:'C\'est une question de philosophie des sciences très pertinente ! Il y a une réalité biologique : les plantes à croissance spiralée produisent naturellement des nombres de Fibonacci car c\'est la configuration qui maximise la densité de remplissage (chaque nouvelle feuille pousse à l\'angle qui laisse le plus de lumière). En revanche, beaucoup de prétendues apparitions du nombre d\'or dans l\'art sont exagérées ou rétrospectives. Un bon scientifique distingue les cas documentés des mythes.'
+  },
+  {
+    tag:'autre', prof:'Professeur d\'une autre discipline',
+    q:'Qu\'est-ce qui définit la beauté mathématique pour vous ?',
+    r:'La beauté mathématique naît souvent de la surprise : un résultat simple cache une structure profonde. Ici, le fait que les nombres entiers de Fibonacci — définis par une règle élémentaire — convergent vers un nombre irrationnel $\\varphi$ lié à l\'équation $x^2=x+1$ est frappant. Il y a aussi une beauté dans l\'universalité : la même constante apparaît en géométrie, en biologie, en art. Pour le mathématicien Hardy, une belle démonstration allie l\'économie de moyens à l\'inattendu de la conclusion.'
+  },
+  {
+    tag:'maths', prof:'Professeur de mathématiques',
+    q:'Peut-on généraliser la suite de Fibonacci ? Qu\'obtient-on si on change les valeurs initiales ?',
+    r:'Oui ! Toute suite définie par $u_{n+2}=u_n+u_{n+1}$ (suites de Lucas par exemple : $2, 1, 3, 4, 7, 11, 18\\ldots$) vérifie encore $u_{n+1}/u_n \\to \\varphi$, quelles que soient les valeurs initiales non nulles. C\'est parce que le comportement asymptotique est déterminé par la racine dominante du polynôme caractéristique $x^2-x-1=0$, qui est $\\varphi$. La suite de Fibonacci est juste le cas canonique avec $F_0=0, F_1=1$.'
+  },
+  {
+    tag:'autre', prof:'Professeur d\'une autre discipline',
+    q:'En quoi ce sujet vous a-t-il personnellement intéressée ?',
+    r:'(Question d\'orientation — la réponse doit être personnelle et sincère.) Conseil : relier le sujet à ce qui vous passionne — sensibilité artistique, curiosité scientifique, projet professionnel. Exemple : "J\'ai toujours aimé le dessin et j\'ai été fascinée par le fait que les proportions que je trouvais intuituvement belles obéissent à une loi mathématique. Cela m\'a donné envie d\'explorer des métiers qui mêlent art et science, comme l\'architecture ou le design industriel."'
+  },
+];
+
+function buildQuestions(){
+  const container = document.getElementById('questions');
+  QUESTIONS.forEach((q,i)=>{
+    const div = document.createElement('div');
+    div.className = 'question-item';
+    div.innerHTML = `
+      <div class="question-header" id="qh${i}" onclick="toggleQ(${i})">
+        <span class="q-tag ${q.tag}">${q.prof}</span>
+        <span class="question-text">${q.q}</span>
+        <span class="q-chevron">▾</span>
+      </div>
+      <div class="question-body" id="qb${i}"><p>${q.r}</p></div>
+    `;
+    container.appendChild(div);
+  });
+  if(window.MathJax) MathJax.typesetPromise([container]);
+}
+function toggleQ(i){
+  const h=document.getElementById('qh'+i), b=document.getElementById('qb'+i);
+  h.classList.toggle('open'); b.classList.toggle('open');
+  if(window.MathJax) MathJax.typesetPromise([b]);
+}
+
+/* ── TIMER ── */
+const PHASES = [
+  {label:'Exposé — parlez seul·e', secs:5*60},
+  {label:'Échange avec le jury', secs:10*60},
+  {label:'Projet d\'orientation', secs:5*60},
+];
+let phase=0, remaining=PHASES[0].secs, interval=null, running=false;
+
+function timerUpdate(){
+  const total = PHASES[phase].secs;
+  const pct = 100*(1-remaining/total);
+  const m = String(Math.floor(remaining/60)).padStart(2,'0');
+  const s = String(remaining%60).padStart(2,'0');
+  document.getElementById('timerDisplay').textContent=m+':'+s;
+  document.getElementById('timerPhase').textContent=PHASES[phase].label;
+  const bar=document.getElementById('timerBar');
+  bar.style.width=pct+'%';
+  bar.style.background = pct>80 ? '#E05A2B' : pct>50 ? '#E0A830' : '#C9A84C';
+  PHASES.forEach((_,i)=>{
+    const p=document.getElementById('pill'+i);
+    p.className='phase-pill'+(i===phase?' active':i<phase?' done':'');
+  });
+}
+function timerStart(){
+  if(running) return;
+  running=true;
+  interval=setInterval(()=>{
+    if(remaining<=0){
+      clearInterval(interval); running=false;
+      if(phase<PHASES.length-1){ phase++; remaining=PHASES[phase].secs; timerUpdate(); }
+      else { document.getElementById('timerPhase').textContent='Grand Oral terminé !'; }
+      return;
+    }
+    remaining--;
+    timerUpdate();
+  },1000);
+}
+function timerPause(){ clearInterval(interval); running=false; }
+function timerReset(){ clearInterval(interval); running=false; phase=0; remaining=PHASES[0].secs; timerUpdate(); }
+
+/* ── INIT ── */
+buildQuestions();
+timerUpdate();
+</script>
+</body>
+</html>
